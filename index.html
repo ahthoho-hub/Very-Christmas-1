@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 2026</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow:hidden;
+ font-family:Georgia,serif;color:white;
+ background:radial-gradient(ellipse at 50% 30%,#164b48,#061b25 75%);
+ display:flex;align-items:center;justify-content:center;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.scene{text-align:center;position:relative;z-index:2;padding:20px}
+h1{color:#ffe6a0;text-shadow:0 0 20px #ffcb57;font-size:clamp(30px,6vw,54px)}
+.subtitle{color:#d8f5e9;letter-spacing:3px}
+.card{
+ width:min(340px,85vw);height:410px;margin:30px auto;
+ position:relative;perspective:1000px;
+}
+.inside{
+ position:absolute;inset:0;border:2px solid #e7c779;
+ border-radius:12px;background:linear-gradient(145deg,#fff5d7,#f5dca7);
+ color:#174336;padding:25px;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;box-shadow:0 15px 50px #0008;
+}
+.inside h2{font-size:30px;color:#a32132}
+.inside p{font-size:18px;line-height:1.6}
+.front{
+ position:absolute;inset:0;border-radius:12px;
+ background:linear-gradient(145deg,#b51f37,#641326);
+ border:3px solid #e6c16b;
+ transform-origin:left;transition:transform 1.4s ease;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;backface-visibility:hidden;
+ box-shadow:0 15px 50px #0009;
+}
+.front:after{
+ content:"";position:absolute;inset:12px;
+ border:1px solid #e8c77a;border-radius:7px;
+ pointer-events:none;
+}
+.front.open{transform:rotateY(-155deg)}
+.tree{font-size:100px;filter:drop-shadow(0 0 16px #e9c45c)}
+.front h2{color:#ffe9a7;font-size:29px}
+button{
+ border:1px solid #f2d38b;background:linear-gradient(135deg,#d6a746,#98621e);
+ color:white;padding:14px 25px;border-radius:30px;
+ font-size:16px;cursor:pointer;margin:8px;
+ box-shadow:0 5px 20px #0005;
+}
+button:hover{transform:scale(1.06)}
+.gift{font-size:55px;cursor:pointer;transition:.3s}
+.gift:hover{transform:scale(1.2) rotate(10deg)}
+#message{color:#ffe5a2;min-height:28px}
+footer{font-size:12px;color:#b6d6ca;margin-top:15px}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="scene">
+ <div class="subtitle">✦ SEASON'S GREETINGS ✦</div>
+ <h1>Merry Christmas 2026</h1>
+ <div class="card">
+  <div class="inside">
+   <div style="font-size:55px">🎄</div>
+   <h2>Giáng Sinh An Lành!</h2>
+   <p>Chúc bạn và gia đình một mùa Noel ấm áp, hạnh phúc và tràn ngập yêu thương.</p>
+   <p>✨ Merry Christmas ✨</p>
+   <div class="gift" onclick="gift()">🎁</div>
+   <div id="message">Hãy nhấn vào hộp quà nhé!</div>
+  </div>
+  <div class="front" id="cover">
+   <div class="tree">🎄</div>
+   <h2>Merry Christmas</h2>
+   <p>❄️ A Special Greeting For You ❄️</p>
+   <div style="font-size:35px">🎁 ⭐ 🎁</div>
+  </div>
+ </div>
+ <button onclick="openCard()">💌 MỞ THIỆP NOEL</button>
+ <button onclick="music()" id="musicBtn">🔔 Bật nhạc chuông</button>
+ <footer>Made with ❤️ · Christmas 2026</footer>
+</div>
+<script>
+function openCard(){
+ document.getElementById('cover').classList.add('open');
+}
+function gift(){
+ document.getElementById('message').textContent=
+ '🎉 Chúc bạn nhận được thật nhiều niềm vui và may mắn!';
+}
+const canvas=document.getElementById('snow');
+const ctx=canvas.getContext('2d');
+let flakes=[];
+function resize(){
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ flakes=Array.from({length:130},()=>({
+ x:Math.random()*canvas.width,y:Math.random()*canvas.height,
+ r:Math.random()*3+1,s:Math.random()*1.5+.5
+ }));
+}
+function snow(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle='white';
+ flakes.forEach(f=>{
+  ctx.globalAlpha=.4+Math.random()*.5;
+  ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+  f.y+=f.s;f.x+=Math.sin(f.y/35)*.5;
+  if(f.y>canvas.height){f.y=-5;f.x=Math.random()*canvas.width}
+ });
+ ctx.globalAlpha=1;requestAnimationFrame(snow);
+}
+addEventListener('resize',resize);resize();snow();
+let audio=null,playing=false;
+function music(){
+ if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+ if(audio.state==='suspended')audio.resume();
+ playing=!playing;
+ document.getElementById('musicBtn').textContent=
+ playing?'🔕 Tắt nhạc chuông':'🔔 Bật nhạc chuông';
+ if(playing)bell();
+}
+function bell(){
+ if(!playing)return;
+ [659,784,988,784].forEach((freq,i)=>{
+  let osc=audio.createOscillator();
+  let gain=audio.createGain();
+  osc.frequency.value=freq;
+  osc.type='sine';
+  gain.gain.setValueAtTime(.0001,audio.currentTime+i*.22);
+  gain.gain.exponentialRampToValueAtTime(.12,audio.currentTime+i*.22+.03);
+  gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+i*.22+.5);
+  osc.connect(gain);gain.connect(audio.destination);
+  osc.start(audio.currentTime+i*.22);
+  osc.stop(audio.currentTime+i*.22+.55);
+ });
+ setTimeout(bell,1800);
+}
+</script>
+</body>
+</html>
