@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -758,22 +759,27 @@ html,body{
   <div class="wish-hint">Chạm vào hộp quà để mở lời chúc tiếp theo ❤️</div>
 </div>
 
-<button id="music-btn">♫ Đang tải nhạc...</button>
+<button id="music-btn">♫ Bật nhạc Noel</button>
 <button id="replay">↻ Xem lại</button>
 
-<!-- ĐẶT FILE christmas.mp3 CÙNG THƯ MỤC VỚI index.html -->
-<audio id="audio-player" loop preload="auto">
-  <source src="./christmas.mp3" type="audio/mpeg">
-  Trình duyệt của bạn không hỗ trợ phát nhạc MP3.
-</audio>
+<!-- MP3 DUY NHẤT: christmas.mp3 -->
+<audio
+  id="audio-player"
+  src="./christmas.mp3"
+  preload="auto"
+  loop
+  playsinline
+></audio>
 
 <script>
+/* ĐIỀU KHIỂN NHẠC MP3 */
+
 const music = document.getElementById('audio-player');
 const musicButton = document.getElementById('music-btn');
+
 let musicPlaying = false;
 
 music.volume = 0.65;
-musicButton.textContent = '♫ Bật nhạc Noel';
 
 function updateMusicButton(){
   musicButton.textContent = musicPlaying
@@ -783,22 +789,26 @@ function updateMusicButton(){
 
 async function playChristmasMusic(){
   try{
+    music.pause();
+
+    music.src = './christmas.mp3';
+    music.load();
+
     await music.play();
+
     musicPlaying = true;
     updateMusicButton();
-    return true;
+
   }catch(error){
     musicPlaying = false;
     musicButton.textContent = '♫ Chạm để bật nhạc';
-    return false;
+    console.error('Không thể phát MP3:',error);
   }
 }
 
 musicButton.addEventListener('click',async()=>{
   if(!music.paused){
     music.pause();
-    musicPlaying = false;
-    updateMusicButton();
   }else{
     await playChristmasMusic();
   }
@@ -816,7 +826,7 @@ music.addEventListener('pause',()=>{
 
 music.addEventListener('error',()=>{
   musicPlaying = false;
-  musicButton.textContent = 'Không tìm thấy christmas.mp3';
+  musicButton.textContent = 'Lỗi tải file MP3';
 });
 </script>
 
@@ -1613,7 +1623,7 @@ envelope.addEventListener('click',()=>{
 
   requestLandscapeMode();
 
-  // PHÁT NHẠC MP3 KHI CHẠM MỞ THIỆP
+  // PHÁT MP3 KHI CHẠM MỞ THIỆP
   playChristmasMusic();
 
   envelope.classList.add('opened');
