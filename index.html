@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -7,17 +6,7 @@
 <title>Merry Christmas 2026 ❤️</title>
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html,body{
-  width:100%;
-  height:100%;
-  min-height:100%;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
   overflow:hidden;
@@ -43,7 +32,7 @@ canvas{
     radial-gradient(ellipse at center,#102039 0%,#020611 75%);
 }
 
-/* MÀN HÌNH MỞ ĐẦU - PHONG THƯ ĐỎ */
+/* PHONG THƯ ĐỎ */
 
 #intro{
   position:fixed;
@@ -59,7 +48,7 @@ canvas{
   opacity:1;
   visibility:visible;
   pointer-events:auto;
-  transition:opacity .5s ease, visibility .5s ease;
+  transition:opacity .5s ease,visibility .5s ease;
 }
 
 #intro.fade-out{
@@ -205,9 +194,7 @@ canvas{
   transform:translate(-50%,-50%) scale(.5);
 }
 
-.envelope-wrapper.opened .letter-hint{
-  opacity:0;
-}
+.envelope-wrapper.opened .letter-hint{opacity:0}
 
 @media(max-width:700px){
   #intro .letter-heading{top:15%}
@@ -233,7 +220,7 @@ canvas{
   }
 }
 
-/* LỜI CHÚC BÊN PHẢI */
+/* LỜI CHÚC */
 
 #message{
   position:fixed;
@@ -262,9 +249,7 @@ canvas{
   line-height:1.3;
   letter-spacing:3px;
   color:#ffe4f2;
-  text-shadow:
-    0 0 12px #ff69b4,
-    0 0 35px rgba(255,105,180,.6);
+  text-shadow:0 0 12px #ff69b4,0 0 35px rgba(255,105,180,.6);
 }
 
 #message .line{
@@ -335,14 +320,11 @@ canvas{
   transition:.3s;
 }
 
-#replay:hover{
-  box-shadow:0 0 25px #00ffff;
-}
+#replay:hover{box-shadow:0 0 25px #00ffff}
 
 /* MOBILE */
 
 @media(max-width:700px){
-
   #message{
     left:5%;
     top:76%;
@@ -351,28 +333,11 @@ canvas{
     padding:10px;
   }
 
-  #message .small-title{
-    font-size:10px;
-    margin-bottom:10px;
-  }
-
-  #message h2{
-    font-size:30px;
-  }
-
-  #message .line{
-    margin:15px auto;
-  }
-
-  #message p{
-    font-size:14px;
-    line-height:1.6;
-  }
-
-  #message .heart{
-    margin-top:10px;
-    font-size:22px;
-  }
+  #message .small-title{font-size:10px;margin-bottom:10px}
+  #message h2{font-size:30px}
+  #message .line{margin:15px auto}
+  #message p{font-size:14px;line-height:1.6}
+  #message .heart{margin-top:10px;font-size:22px}
 
   #music-btn,#replay{
     bottom:15px;
@@ -384,10 +349,15 @@ canvas{
   #replay{right:12px}
 }
 
-/* TỐI ƯU GIAO DIỆN ĐIỆN THOẠI */
+/* TỐI ƯU ĐIỆN THOẠI */
+
+html,body{
+  width:100%;
+  min-height:100%;
+  min-height:100svh;
+}
 
 @media(max-width:700px){
-
   body{
     min-height:100svh;
     overflow:hidden;
@@ -396,10 +366,7 @@ canvas{
 
   #intro{
     min-height:100svh;
-    padding:
-      max(24px,env(safe-area-inset-top))
-      18px
-      max(28px,env(safe-area-inset-bottom));
+    padding:max(24px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));
     justify-content:center;
   }
 
@@ -427,11 +394,7 @@ canvas{
     filter:drop-shadow(0 18px 26px rgba(0,0,0,.48));
   }
 
-  .envelope-seal{
-    width:39px;
-    height:39px;
-    font-size:17px;
-  }
+  .envelope-seal{width:39px;height:39px;font-size:17px}
 
   .letter-hint{
     top:calc(100% + 27px);
@@ -448,12 +411,7 @@ canvas{
     padding:8px 10px;
     transform:none;
     text-align:center;
-    background:linear-gradient(
-      180deg,
-      rgba(2,6,17,0),
-      rgba(2,6,17,.48) 18%,
-      rgba(2,6,17,.48)
-    );
+    background:linear-gradient(180deg,rgba(2,6,17,0),rgba(2,6,17,.48) 18%,rgba(2,6,17,.48));
   }
 
   #message .small-title{
@@ -468,10 +426,7 @@ canvas{
     letter-spacing:1.5px;
   }
 
-  #message .line{
-    width:64px;
-    margin:9px auto;
-  }
+  #message .line{width:64px;margin:9px auto}
 
   #message p{
     font-size:clamp(12px,3.5vw,14px);
@@ -479,10 +434,7 @@ canvas{
     letter-spacing:.25px;
   }
 
-  #message .heart{
-    margin-top:5px;
-    font-size:19px;
-  }
+  #message .heart{margin-top:5px;font-size:19px}
 
   #music-btn,#replay{
     bottom:max(10px,env(safe-area-inset-bottom));
@@ -509,7 +461,6 @@ canvas{
 /* ĐIỆN THOẠI NẰM NGANG */
 
 @media(max-width:900px) and (orientation:landscape){
-
   #intro .letter-heading{top:7%}
   #intro .letter-subheading{top:calc(7% + 35px)}
 
@@ -518,9 +469,7 @@ canvas{
     transform:translateY(2vh);
   }
 
-  .letter-hint{
-    top:calc(100% + 17px);
-  }
+  .letter-hint{top:calc(100% + 17px)}
 
   #message{
     left:53%;
@@ -560,7 +509,28 @@ canvas{
   }
 }
 
-/* KHUNG HIỂN THỊ LỜI CHÚC TỪ HỘP QUÀ */
+/* MÀN HÌNH RẤT THẤP */
+
+@media(max-width:700px) and (max-height:650px) and (orientation:portrait){
+  #intro .letter-heading{top:8%}
+  #intro .letter-subheading{top:calc(8% + 36px)}
+
+  .envelope-wrapper{
+    width:min(285px,76vw);
+    transform:translateY(-1vh);
+  }
+
+  .letter-hint{top:calc(100% + 19px)}
+
+  #message{bottom:calc(58px + env(safe-area-inset-bottom))}
+  #message .small-title{margin-bottom:4px}
+  #message h2{font-size:22px}
+  #message .line{margin:6px auto}
+  #message p{font-size:11px;line-height:1.3}
+  #message .heart{display:none}
+}
+
+/* POPUP LỜI CHÚC */
 
 #wishPopup{
   position:fixed;
@@ -613,23 +583,9 @@ canvas{
   #wishPopup .wish-hint{font-size:9px}
 }
 
-/* YOUTUBE CHỈ CHẠY NỀN */
+/* TRÌNH PHÁT MP3 */
 
-#youtube-player,
-#youtube-player iframe{
-  position:fixed !important;
-  width:1px !important;
-  height:1px !important;
-  min-width:1px !important;
-  min-height:1px !important;
-  left:-10000px !important;
-  top:-10000px !important;
-  opacity:0 !important;
-  pointer-events:none !important;
-  border:0 !important;
-}
-
-/* HƯỚNG DẪN XOAY NGANG */
+#audio-player{display:none}
 
 #rotateHint{
   position:fixed;
@@ -648,35 +604,18 @@ canvas{
 }
 
 #rotateHint.show{display:flex}
-
-#rotateHint .rotate-icon{
-  font-size:54px;
-  animation:rotatePhone 1.8s ease-in-out infinite;
-}
-
-#rotateHint strong{
-  font-size:21px;
-  color:#ffd879;
-  letter-spacing:1px;
-}
-
-#rotateHint span{
-  font:13px Arial,sans-serif;
-  line-height:1.6;
-  color:#e9d8dc;
-}
+#rotateHint .rotate-icon{font-size:54px;animation:rotatePhone 1.8s ease-in-out infinite}
+#rotateHint strong{font-size:21px;color:#ffd879;letter-spacing:1px}
+#rotateHint span{font:13px Arial,sans-serif;line-height:1.6;color:#e9d8dc}
 
 @keyframes rotatePhone{
   0%,100%{transform:rotate(0)}
   50%{transform:rotate(90deg)}
 }
 
-/* =========================================
-   TỰ XOAY TOÀN BỘ GIAO DIỆN ĐIỆN THOẠI
-   ========================================= */
+/* TỰ XOAY GIAO DIỆN SANG NGANG TRÊN ĐIỆN THOẠI DỌC */
 
 @media(max-width:900px) and (orientation:portrait){
-
   html,body{
     width:100%;
     height:100%;
@@ -688,25 +627,12 @@ canvas{
     position:fixed;
     top:0;
     left:100vw;
-
     width:100dvh;
     height:100vw;
     min-height:0;
-
     transform:rotate(90deg);
     transform-origin:top left;
-
     overflow:hidden;
-  }
-
-  #background-glow,
-  canvas,
-  #intro,
-  #message,
-  #wishPopup,
-  #music-btn,
-  #replay{
-    position:fixed;
   }
 
   #intro{
@@ -724,7 +650,7 @@ canvas{
   }
 
   #intro .letter-subheading{
-    top:calc(7% + 38px);
+    top:calc(7% + 35px);
     width:94%;
     font-size:9px;
     letter-spacing:3px;
@@ -738,15 +664,7 @@ canvas{
     transform:translateY(2vh);
   }
 
-  .envelope-seal{
-    width:39px;
-    height:39px;
-  }
-
-  .letter-hint{
-    top:calc(100% + 17px);
-    font-size:9px;
-  }
+  .letter-hint{top:calc(100% + 17px)}
 
   #message{
     left:53%;
@@ -770,49 +688,28 @@ canvas{
     line-height:1.08;
   }
 
-  #message .line{
-    width:65px;
-    margin:7px auto;
-  }
+  #message .line{margin:7px auto}
 
   #message p{
     font-size:clamp(10px,2dvh,13px);
     line-height:1.35;
   }
 
-  #message .heart{
-    margin-top:4px;
-    font-size:17px;
-  }
+  #message .heart{margin-top:4px;font-size:17px}
 
   #music-btn,#replay{
     bottom:max(7px,env(safe-area-inset-bottom));
-    min-height:32px;
     padding:7px 10px;
     font-size:9px;
   }
 
-  #music-btn{left:10px}
-  #replay{right:10px}
-
   #wishPopup{
-    width:75%;
-    max-width:430px;
+    max-width:80%;
     max-height:82%;
-    overflow-y:auto;
-    padding:18px 20px;
+    overflow:auto;
   }
 
-  #wishPopup .wish-title{font-size:14px}
-
-  #wishPopup .wish-text{
-    font-size:15px;
-    line-height:1.5;
-  }
-
-  #rotateHint{
-    display:none !important;
-  }
+  #rotateHint{display:none!important}
 }
 </style>
 </head>
@@ -839,7 +736,6 @@ canvas{
       <div class="envelope-flap"></div>
       <div class="envelope-seal">♥</div>
     </div>
-
     <div class="letter-hint">CHẠM ĐỂ MỞ THIỆP</div>
   </div>
 </div>
@@ -865,170 +761,63 @@ canvas{
 <button id="music-btn">♫ Đang tải nhạc...</button>
 <button id="replay">↻ Xem lại</button>
 
-<div id="youtube-player"
-style="position:fixed;width:1px;height:1px;left:-10000px;top:-10000px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1">
-</div>
+<!-- ĐẶT FILE christmas.mp3 CÙNG THƯ MỤC VỚI index.html -->
+<audio id="audio-player" loop preload="auto">
+  <source src="./christmas.mp3" type="audio/mpeg">
+  Trình duyệt của bạn không hỗ trợ phát nhạc MP3.
+</audio>
 
 <script>
-let player;
-let musicReady = false;
+const music = document.getElementById('audio-player');
+const musicButton = document.getElementById('music-btn');
 let musicPlaying = false;
-let soundEnabled = false;
-let soundAttempted = false;
+
+music.volume = 0.65;
+musicButton.textContent = '♫ Bật nhạc Noel';
 
 function updateMusicButton(){
-
-  const button=document.getElementById('music-btn');
-
-  if(!button)return;
-
-  if(musicPlaying && soundEnabled){
-    button.textContent='Ⅱ Tắt nhạc';
-  }else if(musicPlaying){
-    button.textContent='♫ Bật âm thanh';
-  }else if(!musicReady){
-    button.textContent='♫ Đang tải nhạc...';
-  }else{
-    button.textContent='♫ Bật nhạc Noel';
-  }
+  musicButton.textContent = musicPlaying
+    ? 'Ⅱ Tắt nhạc'
+    : '♫ Bật nhạc Noel';
 }
 
-window.onYouTubeIframeAPIReady=function(){
-
-  player=new YT.Player('youtube-player',{
-    height:'1',
-    width:'1',
-    videoId:'BMaO6VjiMfs',
-
-    playerVars:{
-      autoplay:1,
-      controls:0,
-      loop:1,
-      playlist:'BMaO6VjiMfs',
-      playsinline:1,
-      fs:0,
-      disablekb:1,
-      rel:0
-    },
-
-    events:{
-
-      onReady:function(event){
-
-        musicReady=true;
-
-        event.target.mute();
-        soundEnabled=false;
-        event.target.playVideo();
-
-        updateMusicButton();
-      },
-
-      onStateChange:function(event){
-
-        if(event.data===YT.PlayerState.PLAYING){
-          musicPlaying=true;
-          updateMusicButton();
-        }
-
-        if(
-          event.data===YT.PlayerState.PAUSED ||
-          event.data===YT.PlayerState.ENDED
-        ){
-          musicPlaying=false;
-          updateMusicButton();
-        }
-      },
-
-      onError:function(){
-        document.getElementById('music-btn').textContent=
-          'Không phát được nhạc';
-      }
-    }
-  });
-};
-
-// TẢI YOUTUBE API
-
-const youtubeScript=document.createElement('script');
-youtubeScript.src='https://www.youtube.com/iframe_api';
-document.head.appendChild(youtubeScript);
-
-// BẬT TIẾNG KHI NGƯỜI XEM TƯƠNG TÁC LẦN ĐẦU
-
-function enableSoundFromInteraction(event){
-
-  if(!musicReady || !player || soundAttempted)return;
-
-  if(
-    event &&
-    event.target &&
-    event.target.closest &&
-    event.target.closest('#music-btn')
-  )return;
-
-  soundAttempted=true;
-  soundEnabled=true;
-
-  player.setVolume(65);
-  player.unMute();
-
-  updateMusicButton();
-
-  document.removeEventListener(
-    'pointerdown',
-    enableSoundFromInteraction,
-    true
-  );
-
-  document.removeEventListener(
-    'keydown',
-    enableSoundFromInteraction,
-    true
-  );
-}
-
-document.addEventListener(
-  'pointerdown',
-  enableSoundFromInteraction,
-  true
-);
-
-document.addEventListener(
-  'keydown',
-  enableSoundFromInteraction,
-  true
-);
-
-// NÚT BẬT/TẮT NHẠC
-
-document.getElementById('music-btn').addEventListener(
-  'click',
-  function(){
-
-    if(!musicReady || !player){
-      this.textContent='Đang tải nhạc...';
-      return;
-    }
-
-    if(musicPlaying && soundEnabled){
-
-      player.mute();
-      soundEnabled=false;
-
-    }else{
-
-      player.setVolume(65);
-      player.unMute();
-      player.playVideo();
-
-      soundEnabled=true;
-      soundAttempted=true;
-    }
-
+async function playChristmasMusic(){
+  try{
+    await music.play();
+    musicPlaying = true;
     updateMusicButton();
+    return true;
+  }catch(error){
+    musicPlaying = false;
+    musicButton.textContent = '♫ Chạm để bật nhạc';
+    return false;
   }
-);
+}
+
+musicButton.addEventListener('click',async()=>{
+  if(!music.paused){
+    music.pause();
+    musicPlaying = false;
+    updateMusicButton();
+  }else{
+    await playChristmasMusic();
+  }
+});
+
+music.addEventListener('play',()=>{
+  musicPlaying = true;
+  updateMusicButton();
+});
+
+music.addEventListener('pause',()=>{
+  musicPlaying = false;
+  updateMusicButton();
+});
+
+music.addEventListener('error',()=>{
+  musicPlaying = false;
+  musicButton.textContent = 'Không tìm thấy christmas.mp3';
+});
 </script>
 
 <script type="module">
@@ -1036,29 +825,26 @@ document.getElementById('music-btn').addEventListener(
 import * as THREE from
 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-// =====================================
 // 1. KHỞI TẠO KHÔNG GIAN 3D
-// =====================================
 
-const scene=new THREE.Scene();
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x020611,0.018);
 
-scene.fog=new THREE.FogExp2(0x020611,0.018);
+function getViewportSize(){
+  const simulatedLandscape =
+    window.innerWidth <= 900 &&
+    window.matchMedia('(orientation: portrait)').matches;
 
-const initialSimulatedLandscape=
-  window.innerWidth<=900 &&
-  window.matchMedia('(orientation:portrait)').matches;
+  return simulatedLandscape
+    ? {width:window.innerHeight,height:window.innerWidth}
+    : {width:window.innerWidth,height:window.innerHeight};
+}
 
-const initialWidth=initialSimulatedLandscape
-  ? window.innerHeight
-  : window.innerWidth;
+const initialSize = getViewportSize();
 
-const initialHeight=initialSimulatedLandscape
-  ? window.innerWidth
-  : window.innerHeight;
-
-const camera=new THREE.PerspectiveCamera(
+const camera = new THREE.PerspectiveCamera(
   45,
-  initialWidth/initialHeight,
+  initialSize.width / initialSize.height,
   0.1,
   100
 );
@@ -1066,36 +852,30 @@ const camera=new THREE.PerspectiveCamera(
 camera.position.set(0,2.5,14);
 camera.lookAt(0,0,0);
 
-const renderer=new THREE.WebGLRenderer({
+const renderer = new THREE.WebGLRenderer({
   antialias:true,
   alpha:true
 });
 
-renderer.setSize(initialWidth,initialHeight);
-
-renderer.setPixelRatio(
-  Math.min(window.devicePixelRatio,2)
-);
-
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.5;
+renderer.setSize(initialSize.width,initialSize.height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.5;
 
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.AmbientLight(0xffffff,0.5));
+scene.add(new THREE.AmbientLight(0xffffff,.5));
 
-const clock=new THREE.Clock();
+const clock = new THREE.Clock();
 
-// =====================================
-// 2. CẤU HÌNH CÂY THÔNG BÊN TRÁI
-// =====================================
+// 2. CẤU HÌNH CÂY THÔNG
 
-const TREE_X=-3.2;
-const TREE_HEIGHT=7;
-const TREE_RADIUS=2.65;
-const PARTICLE_COUNT=6500;
+const TREE_X = -3.2;
+const TREE_HEIGHT = 7;
+const TREE_RADIUS = 2.65;
+const PARTICLE_COUNT = 6500;
 
-const colors=[
+const colors = [
   new THREE.Color(0xff69b4),
   new THREE.Color(0xffb6d9),
   new THREE.Color(0xff1493),
@@ -1104,52 +884,44 @@ const colors=[
   new THREE.Color(0x32aaff)
 ];
 
-const positions=new Float32Array(PARTICLE_COUNT*3);
-const startPositions=new Float32Array(PARTICLE_COUNT*3);
-const colorArray=new Float32Array(PARTICLE_COUNT*3);
+const positions = new Float32Array(PARTICLE_COUNT*3);
+const startPositions = new Float32Array(PARTICLE_COUNT*3);
+const colorArray = new Float32Array(PARTICLE_COUNT*3);
 
-const phases=new Float32Array(PARTICLE_COUNT);
-const speeds=new Float32Array(PARTICLE_COUNT);
-const delays=new Float32Array(PARTICLE_COUNT);
+const phases = new Float32Array(PARTICLE_COUNT);
+const speeds = new Float32Array(PARTICLE_COUNT);
+const delays = new Float32Array(PARTICLE_COUNT);
 
-// =====================================
 // 3. TẠO 6500 HẠT SÁNG
-// =====================================
 
 for(let i=0;i<PARTICLE_COUNT;i++){
-
   const k=i*3;
-
   const y=Math.random()*TREE_HEIGHT;
   const ratio=y/TREE_HEIGHT;
-
   const radius=TREE_RADIUS*(1-ratio);
-
   const angle=Math.random()*Math.PI*2+y*3.5;
-  const r=radius*Math.sqrt(0.12+Math.random()*0.88);
+  const r=radius*Math.sqrt(.12+Math.random()*.88);
 
   positions[k]=TREE_X+Math.cos(angle)*r;
   positions[k+1]=y-3.5;
   positions[k+2]=Math.sin(angle)*r;
 
-  startPositions[k]=TREE_X+(Math.random()-0.5)*2;
+  startPositions[k]=TREE_X+(Math.random()-.5)*2;
   startPositions[k+1]=-5-Math.random()*1.5;
-  startPositions[k+2]=(Math.random()-0.5)*2;
+  startPositions[k+2]=(Math.random()-.5)*2;
 
-  const color=colors[
-    Math.floor(Math.random()*colors.length)
-  ];
+  const color=colors[Math.floor(Math.random()*colors.length)];
 
   colorArray[k]=color.r;
   colorArray[k+1]=color.g;
   colorArray[k+2]=color.b;
 
   phases[i]=Math.random()*Math.PI*2;
-  speeds[i]=0.7+Math.random()*1.3;
-  delays[i]=Math.random()*0.55;
+  speeds[i]=.7+Math.random()*1.3;
+  delays[i]=Math.random()*.55;
 }
 
-const geometry=new THREE.BufferGeometry();
+const geometry = new THREE.BufferGeometry();
 
 geometry.setAttribute(
   'position',
@@ -1161,8 +933,8 @@ geometry.setAttribute(
   new THREE.BufferAttribute(colorArray,3)
 );
 
-const material=new THREE.PointsMaterial({
-  size:0.075,
+const material = new THREE.PointsMaterial({
+  size:.075,
   vertexColors:true,
   transparent:true,
   opacity:1,
@@ -1171,84 +943,71 @@ const material=new THREE.PointsMaterial({
   sizeAttenuation:true
 });
 
-const tree=new THREE.Points(geometry,material);
+const tree = new THREE.Points(geometry,material);
 scene.add(tree);
 
-// =====================================
-// 4. ÁNH SÁNG HỒNG VÀ XANH
-// =====================================
+// 4. ÁNH SÁNG
 
-const glow=new THREE.PointLight(0x00ffff,0,12);
+const glow = new THREE.PointLight(0x00ffff,0,12);
 glow.position.set(TREE_X,0,0);
 scene.add(glow);
 
-const pinkGlow=new THREE.PointLight(0xff69b4,0,10);
+const pinkGlow = new THREE.PointLight(0xff69b4,0,10);
 pinkGlow.position.set(TREE_X,1,0);
 scene.add(pinkGlow);
 
-// =====================================
 // 5. NGÔI SAO ĐỈNH CÂY
-// =====================================
 
-const starShape=new THREE.Shape();
+const starShape = new THREE.Shape();
 
 for(let i=0;i<10;i++){
-
   const angle=Math.PI/2+i*Math.PI/5;
-  const radius=i%2===0?0.48:0.21;
-
+  const radius=i%2===0?.48:.21;
   const x=Math.cos(angle)*radius;
   const y=Math.sin(angle)*radius;
 
-  if(i===0)starShape.moveTo(x,y);
+  if(i===0) starShape.moveTo(x,y);
   else starShape.lineTo(x,y);
 }
 
 starShape.closePath();
 
-const starGeometry=new THREE.ExtrudeGeometry(starShape,{
-  depth:0.12,
+const starGeometry = new THREE.ExtrudeGeometry(starShape,{
+  depth:.12,
   bevelEnabled:true,
   bevelSegments:3,
   steps:1,
-  bevelSize:0.04,
-  bevelThickness:0.04
+  bevelSize:.04,
+  bevelThickness:.04
 });
 
-const starMaterial=new THREE.MeshStandardMaterial({
+const starMaterial = new THREE.MeshStandardMaterial({
   color:0xffc7e8,
   emissive:0xff69b4,
   emissiveIntensity:0
 });
 
-const star=new THREE.Mesh(starGeometry,starMaterial);
-
+const star = new THREE.Mesh(starGeometry,starMaterial);
 star.position.set(TREE_X,3.9,0);
-star.scale.setScalar(0.001);
-
+star.scale.setScalar(.001);
 scene.add(star);
 
-const starLight=new THREE.PointLight(0xffb6d9,0,15);
+const starLight = new THREE.PointLight(0xffb6d9,0,15);
 starLight.position.set(TREE_X,4.1,0);
 scene.add(starLight);
 
-// =====================================
 // 6. DẢI SÁNG XOẮN QUANH CÂY
-// =====================================
 
 const lightRings=[];
 
 for(let j=0;j<4;j++){
-
   const points=[];
 
   for(let i=0;i<=600;i++){
-
     const t=i/600;
-
     const angle=t*Math.PI*2*3.5+j*1.5;
     const y=-3.4+t*6.8;
-    const radius=TREE_RADIUS*(1-t)*0.98+0.08;
+    const radius=TREE_RADIUS*(1-t)*.98+.08;
 
     points.push(new THREE.Vector3(
       TREE_X+Math.cos(angle)*radius,
@@ -1257,8 +1016,7 @@ for(let j=0;j<4;j++){
     ));
   }
 
-  const ringGeometry=new THREE.BufferGeometry()
-    .setFromPoints(points);
+  const ringGeometry=new THREE.BufferGeometry().setFromPoints(points);
 
   const ringMaterial=new THREE.LineBasicMaterial({
     color:j%2===0?0xff69b4:0x00ffff,
@@ -1268,27 +1026,21 @@ for(let j=0;j<4;j++){
   });
 
   const ring=new THREE.Line(ringGeometry,ringMaterial);
-
   scene.add(ring);
   lightRings.push(ring);
 }
 
-// =====================================
 // 7. TUYẾT RƠI
-// =====================================
 
 const SNOW_COUNT=1200;
-
 const snowPositions=new Float32Array(SNOW_COUNT*3);
 const snowSpeeds=new Float32Array(SNOW_COUNT);
 
 for(let i=0;i<SNOW_COUNT;i++){
-
-  snowPositions[i*3]=(Math.random()-0.5)*18;
+  snowPositions[i*3]=(Math.random()-.5)*18;
   snowPositions[i*3+1]=Math.random()*14-5;
-  snowPositions[i*3+2]=(Math.random()-0.5)*14;
-
-  snowSpeeds[i]=0.5+Math.random()*1.5;
+  snowPositions[i*3+2]=(Math.random()-.5)*14;
+  snowSpeeds[i]=.5+Math.random()*1.5;
 }
 
 const snowGeometry=new THREE.BufferGeometry();
@@ -1302,28 +1054,24 @@ const snow=new THREE.Points(
   snowGeometry,
   new THREE.PointsMaterial({
     color:0xffffff,
-    size:0.035,
+    size:.035,
     transparent:true,
-    opacity:0.8,
+    opacity:.8,
     blending:THREE.AdditiveBlending
   })
 );
 
 scene.add(snow);
 
-// =====================================
 // 8. ĐỐM SÁNG PHỤ
-// =====================================
 
 const SPARKLE_COUNT=500;
-
 const sparklePositions=new Float32Array(SPARKLE_COUNT*3);
 
 for(let i=0;i<SPARKLE_COUNT;i++){
-
-  sparklePositions[i*3]=(Math.random()-0.5)*15;
-  sparklePositions[i*3+1]=(Math.random()-0.5)*12;
-  sparklePositions[i*3+2]=(Math.random()-0.5)*10;
+  sparklePositions[i*3]=(Math.random()-.5)*15;
+  sparklePositions[i*3+1]=(Math.random()-.5)*12;
+  sparklePositions[i*3+2]=(Math.random()-.5)*10;
 }
 
 const sparkleGeometry=new THREE.BufferGeometry();
@@ -1335,89 +1083,49 @@ sparkleGeometry.setAttribute(
 
 const sparkleMaterial=new THREE.PointsMaterial({
   color:0xffb6d9,
-  size:0.045,
+  size:.045,
   transparent:true,
-  opacity:0.8,
+  opacity:.8,
   blending:THREE.AdditiveBlending
 });
 
-const sparkles=new THREE.Points(
-  sparkleGeometry,
-  sparkleMaterial
-);
-
+const sparkles=new THREE.Points(sparkleGeometry,sparkleMaterial);
 scene.add(sparkles);
 
-// =====================================
 // 9. MẶT ĐẤT PHẢN CHIẾU
-// =====================================
 
 const floor=new THREE.Mesh(
   new THREE.CircleGeometry(7,80),
   new THREE.MeshBasicMaterial({
     color:0x102b37,
     transparent:true,
-    opacity:0.25
+    opacity:.25
   })
 );
 
 floor.rotation.x=-Math.PI/2;
 floor.position.set(TREE_X,-3.6,0);
-
 scene.add(floor);
 
-// =====================================
 // 10. TRANG TRÍ CÂY THÔNG VÀ HỘP QUÀ
-// =====================================
 
 const decorationGroup=new THREE.Group();
 scene.add(decorationGroup);
 
 const ornamentMaterials=[
-  new THREE.MeshStandardMaterial({
-    color:0xd91f45,
-    metalness:.72,
-    roughness:.22,
-    emissive:0x5b0618,
-    emissiveIntensity:.35
-  }),
-  new THREE.MeshStandardMaterial({
-    color:0xffcf65,
-    metalness:.82,
-    roughness:.2,
-    emissive:0x8a4b00,
-    emissiveIntensity:.4
-  }),
-  new THREE.MeshStandardMaterial({
-    color:0x16c9c2,
-    metalness:.65,
-    roughness:.2,
-    emissive:0x005c62,
-    emissiveIntensity:.45
-  }),
-  new THREE.MeshStandardMaterial({
-    color:0xf28ac4,
-    metalness:.62,
-    roughness:.2,
-    emissive:0x701344,
-    emissiveIntensity:.4
-  }),
-  new THREE.MeshStandardMaterial({
-    color:0x5a9dff,
-    metalness:.7,
-    roughness:.2,
-    emissive:0x102c7a,
-    emissiveIntensity:.4
-  })
+  new THREE.MeshStandardMaterial({color:0xd91f45,metalness:.72,roughness:.22,emissive:0x5b0618,emissiveIntensity:.35}),
+  new THREE.MeshStandardMaterial({color:0xffcf65,metalness:.82,roughness:.2,emissive:0x8a4b00,emissiveIntensity:.4}),
+  new THREE.MeshStandardMaterial({color:0x16c9c2,metalness:.65,roughness:.2,emissive:0x005c62,emissiveIntensity:.45}),
+  new THREE.MeshStandardMaterial({color:0xf28ac4,metalness:.62,roughness:.2,emissive:0x701344,emissiveIntensity:.4}),
+  new THREE.MeshStandardMaterial({color:0x5a9dff,metalness:.7,roughness:.2,emissive:0x102c7a,emissiveIntensity:.4})
 ];
 
 const baubleGeometry=new THREE.SphereGeometry(1,16,12);
 const ornaments=[];
 
-// QUẢ CHÂU NHIỀU MÀU
+// QUẢ CHÂU
 
 for(let i=0;i<42;i++){
-
   const t=.12+(i%7)/8.2;
   const y=-3.35+t*6.35;
   const surfaceRadius=TREE_RADIUS*(1-t)*.91;
@@ -1430,7 +1138,6 @@ for(let i=0;i<42;i++){
   );
 
   ball.scale.setScalar(size);
-
   ball.position.set(
     TREE_X+Math.cos(angle)*surfaceRadius,
     y,
@@ -1438,7 +1145,6 @@ for(let i=0;i<42;i++){
   );
 
   ball.userData.baseY=y;
-
   decorationGroup.add(ball);
   ornaments.push(ball);
 }
@@ -1455,15 +1161,11 @@ const ledGeometry=new THREE.SphereGeometry(.035,10,8);
 const leds=[];
 
 for(let i=0;i<54;i++){
-
   const t=.08+(i/54)*.86;
   const angle=i*2.17;
   const r=TREE_RADIUS*(1-t)*.96;
 
-  const led=new THREE.Mesh(
-    ledGeometry,
-    ledMaterials[i%3]
-  );
+  const led=new THREE.Mesh(ledGeometry,ledMaterials[i%3]);
 
   led.position.set(
     TREE_X+Math.cos(angle)*r,
@@ -1475,19 +1177,17 @@ for(let i=0;i<54;i++){
   leds.push(led);
 }
 
-// SAO NHỎ ÁNH VÀNG
+// SAO NHỎ
 
 const miniStarShape=new THREE.Shape();
 
 for(let i=0;i<10;i++){
-
   const a=Math.PI/2+i*Math.PI/5;
   const r=i%2===0?.12:.052;
-
   const x=Math.cos(a)*r;
   const y=Math.sin(a)*r;
 
-  if(i===0)miniStarShape.moveTo(x,y);
+  if(i===0) miniStarShape.moveTo(x,y);
   else miniStarShape.lineTo(x,y);
 }
 
@@ -1501,15 +1201,11 @@ const miniStarMaterial=new THREE.MeshBasicMaterial({
 });
 
 for(let i=0;i<9;i++){
-
   const t=.18+i*.085;
   const a=i*2.4+.6;
   const r=TREE_RADIUS*(1-t)*.94;
 
-  const starDeco=new THREE.Mesh(
-    miniStarGeometry,
-    miniStarMaterial
-  );
+  const starDeco=new THREE.Mesh(miniStarGeometry,miniStarMaterial);
 
   starDeco.position.set(
     TREE_X+Math.cos(a)*r,
@@ -1521,17 +1217,10 @@ for(let i=0;i<9;i++){
   ornaments.push(starDeco);
 }
 
-// TẠO HỘP QUÀ 3D
+// HỘP QUÀ 3D
 
 const giftBoxes=[];
-
-const giftColors=[
-  0xb71938,
-  0x0c8b79,
-  0x254d9b,
-  0xb77a18,
-  0x922d82
-];
+const giftColors=[0xb71938,0x0c8b79,0x254d9b,0xb77a18,0x922d82];
 
 const giftPositions=[
   [-4.55,1.25],
@@ -1542,7 +1231,6 @@ const giftPositions=[
 ];
 
 function createGift(index){
-
   const group=new THREE.Group();
   const size=.48+(index%2)*.10;
 
@@ -1600,7 +1288,6 @@ function createGift(index){
   bow1.position.set(-size*.10,size*.98,0);
   bow1.rotation.y=Math.PI/2;
   bow1.scale.set(1,.72,1);
-
   group.add(bow1);
 
   const bow2=bow1.clone();
@@ -1615,26 +1302,18 @@ function createGift(index){
   knot.position.y=size*.96;
   group.add(knot);
 
-  group.position.set(
-    giftPositions[index][0],
-    -3.55,
-    giftPositions[index][1]
-  );
-
+  group.position.set(giftPositions[index][0],-3.55,giftPositions[index][1]);
   group.rotation.y=(index-2)*.16;
   group.userData.isGift=true;
   group.userData.giftIndex=index;
   group.userData.baseY=-3.55;
-
   group.scale.setScalar(.001);
 
   scene.add(group);
   giftBoxes.push(group);
 }
 
-for(let i=0;i<5;i++){
-  createGift(i);
-}
+for(let i=0;i<5;i++) createGift(i);
 
 // LỜI CHÚC TRONG HỘP QUÀ
 
@@ -1660,57 +1339,45 @@ const wishPopup=document.getElementById('wishPopup');
 const wishText=document.getElementById('wishText');
 
 function showNextWish(){
-
   wishText.textContent=christmasWishes[wishIndex];
-
   wishIndex=(wishIndex+1)%christmasWishes.length;
 
   wishPopup.classList.remove('show');
 
-  requestAnimationFrame(()=>{
-    wishPopup.classList.add('show');
-  });
+  requestAnimationFrame(()=>wishPopup.classList.add('show'));
 
   clearTimeout(wishTimer);
 
-  wishTimer=setTimeout(()=>{
-    wishPopup.classList.remove('show');
-  },6500);
+  wishTimer=setTimeout(
+    ()=>wishPopup.classList.remove('show'),
+    6500
+  );
 }
 
-// RAYCASTER NHẬN THAO TÁC CHẠM HỘP QUÀ
+// CHẠM VÀO HỘP QUÀ
 
 const giftRaycaster=new THREE.Raycaster();
 const giftPointer=new THREE.Vector2();
 
 renderer.domElement.addEventListener('pointerdown',(event)=>{
+  const intro=document.getElementById('intro');
 
   if(
-    document.getElementById('intro').style.display!=='none' &&
-    !document.getElementById('intro').classList.contains('fade-out')
-  )return;
+    intro.style.display!=='none' &&
+    !intro.classList.contains('fade-out')
+  ) return;
 
   const rect=renderer.domElement.getBoundingClientRect();
 
-  const simulatedLandscape=
+  if(
     window.innerWidth<=900 &&
-    window.matchMedia('(orientation:portrait)').matches;
-
-  if(simulatedLandscape){
-
-    giftPointer.x=
-      ((event.clientY-rect.top)/rect.height)*2-1;
-
-    giftPointer.y=
-      ((event.clientX-rect.left)/rect.width)*2-1;
-
+    window.matchMedia('(orientation: portrait)').matches
+  ){
+    giftPointer.x=((event.clientY-rect.top)/rect.height)*2-1;
+    giftPointer.y=((event.clientX-rect.left)/rect.width)*2-1;
   }else{
-
-    giftPointer.x=
-      ((event.clientX-rect.left)/rect.width)*2-1;
-
-    giftPointer.y=
-      -((event.clientY-rect.top)/rect.height)*2+1;
+    giftPointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+    giftPointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
   }
 
   giftRaycaster.setFromCamera(giftPointer,camera);
@@ -1718,7 +1385,6 @@ renderer.domElement.addEventListener('pointerdown',(event)=>{
   const hits=giftRaycaster.intersectObjects(giftBoxes,true);
 
   if(hits.length){
-
     showNextWish();
 
     const picked=hits[0].object;
@@ -1732,12 +1398,9 @@ renderer.domElement.addEventListener('pointerdown',(event)=>{
       root.userData.bounceUntil=clock.elapsedTime+.55;
     }
   }
-
 },{passive:true});
 
-// =====================================
-// 11. HÀM CHUYỂN ĐỘNG
-// =====================================
+// CHUYỂN ĐỘNG
 
 function easeOut(t){
   return 1-Math.pow(1-t,3);
@@ -1749,79 +1412,55 @@ function smoothStep(t){
 
 let messageShown=false;
 
-// =====================================
-// 12. HOẠT CẢNH CHÍNH
-// =====================================
+// HOẠT CẢNH CHÍNH
 
 function animate(){
-
   requestAnimationFrame(animate);
 
-  const delta=Math.min(clock.getDelta(),0.04);
+  const delta=Math.min(clock.getDelta(),.04);
   const elapsed=clock.elapsedTime;
 
-  // ĐỒ TRANG TRÍ VÀ HỘP QUÀ
-
-  const decorReveal=Math.max(
-    0,
-    Math.min(1,(elapsed-5.2)/2.4)
-  );
-
+  const decorReveal=Math.max(0,Math.min(1,(elapsed-5.2)/2.4));
   const decorScale=easeOut(decorReveal);
 
   decorationGroup.scale.setScalar(.001+decorScale*.999);
 
   ornaments.forEach((item,i)=>{
-
     item.rotation.y=elapsed*.35+i*.17;
     item.position.y+=(Math.sin(elapsed*1.5+i)*.0008);
   });
 
   leds.forEach((led,i)=>{
-
     const pulse=.75+.25*Math.sin(elapsed*3.2+i*1.7);
     led.scale.setScalar(pulse);
   });
 
   giftBoxes.forEach((gift,i)=>{
-
-    const reveal=Math.max(
-      0,
-      Math.min(1,(elapsed-6.2-i*.18)/1.15)
-    );
-
+    const reveal=Math.max(0,Math.min(1,(elapsed-6.2-i*.18)/1.15));
     const bounce=easeOut(reveal);
     const targetScale=.001+bounce*.999;
 
     gift.scale.setScalar(targetScale);
 
-    const bump=
-      gift.userData.bounceUntil &&
-      elapsed<gift.userData.bounceUntil
-      ? Math.sin(
-          (gift.userData.bounceUntil-elapsed)/.55*Math.PI
-        )*.18
+    const bump=gift.userData.bounceUntil && elapsed<gift.userData.bounceUntil
+      ? Math.sin((gift.userData.bounceUntil-elapsed)/.55*Math.PI)*.18
       : 0;
 
     gift.position.y=gift.userData.baseY+bump;
-
-    gift.rotation.y=
-      (i-2)*.16+Math.sin(elapsed*.7+i)*.035;
+    gift.rotation.y=(i-2)*.16+Math.sin(elapsed*.7+i)*.035;
   });
 
   const current=geometry.attributes.position.array;
-
-  // CÁC HẠT SÁNG BAY TỪ CHÂN CÂY LÊN ĐỈNH
-
   const buildDuration=7;
 
-  for(let i=0;i<PARTICLE_COUNT;i++){
+  // HẠT SÁNG BAY TỪ DƯỚI LÊN
 
+  for(let i=0;i<PARTICLE_COUNT;i++){
     const k=i*3;
 
     const localTime=Math.max(
       0,
-      Math.min(1,(elapsed/buildDuration-delays[i])/0.45)
+      Math.min(1,(elapsed/buildDuration-delays[i])/.45)
     );
 
     const t=smoothStep(localTime);
@@ -1829,10 +1468,10 @@ function animate(){
 
     const spiralAngle=phases[i]+elapsed*2.5*speeds[i];
 
-    const targetRadius=
-      TREE_RADIUS*(1-(targetY+3.5)/TREE_HEIGHT);
+    const targetRadius=TREE_RADIUS*
+      (1-(targetY+3.5)/TREE_HEIGHT);
 
-    const movingRadius=targetRadius*(1-t)+0.08*t;
+    const movingRadius=targetRadius*(1-t)+.08*t;
 
     const movingX=TREE_X+Math.cos(spiralAngle)*movingRadius;
     const movingZ=Math.sin(spiralAngle)*movingRadius;
@@ -1844,10 +1483,7 @@ function animate(){
     current[k+1]=-4.2+(targetY+4.2)*t;
     current[k+2]=startZ*(1-t)+movingZ*t;
 
-    // HẠT GIỮ HÌNH CÂY VÀ LẤP LÁNH
-
     if(localTime>=1){
-
       const twinkle=Math.sin(
         elapsed*speeds[i]*2+phases[i]
       )*.018;
@@ -1869,20 +1505,17 @@ function animate(){
     Math.min(1,(elapsed-6)/2)
   );
 
-  star.scale.setScalar(
-    0.001+easeOut(starProgress)*1.15
-  );
+  star.scale.setScalar(.001+easeOut(starProgress)*1.15);
 
   starMaterial.emissiveIntensity=
-    starProgress*(2.2+Math.sin(elapsed*3)*0.5);
+    starProgress*(2.2+Math.sin(elapsed*3)*.5);
 
-  star.rotation.z=Math.sin(elapsed)*0.08;
+  star.rotation.z=Math.sin(elapsed)*.08;
   starLight.intensity=starProgress*4;
 
   // VÒNG SÁNG QUANH CÂY
 
   lightRings.forEach((ring,i)=>{
-
     const reveal=Math.max(
       0,
       Math.min(1,(elapsed-4-i*.4)/3)
@@ -1894,8 +1527,6 @@ function animate(){
       (i%2===0?1:-1);
   });
 
-  // ÁNH SÁNG HỒNG VÀ XANH
-
   glow.intensity=Math.max(0,(elapsed-5)/2)*2.2;
   pinkGlow.intensity=Math.max(0,(elapsed-5)/2)*1.7;
 
@@ -1904,7 +1535,6 @@ function animate(){
   const snowArray=snowGeometry.attributes.position.array;
 
   for(let i=0;i<SNOW_COUNT;i++){
-
     snowArray[i*3+1]-=snowSpeeds[i]*delta;
 
     snowArray[i*3]+=
@@ -1917,10 +1547,9 @@ function animate(){
 
   snowGeometry.attributes.position.needsUpdate=true;
 
-  // CAMERA DESKTOP XOAY NHẸ
+  // CAMERA
 
   if(window.innerWidth>900){
-
     const angle=elapsed*.055;
 
     camera.position.x=Math.sin(angle)*.5;
@@ -1928,23 +1557,17 @@ function animate(){
     camera.position.z=14+Math.cos(angle)*.3;
 
     camera.lookAt(0,0,0);
-
   }else{
-
     camera.lookAt(-1.5,0,0);
   }
 
-  // ĐỐM SÁNG PHỤ
-
   sparkleMaterial.opacity=
-    0.5+Math.sin(elapsed*1.8)*0.25;
+    .5+Math.sin(elapsed*1.8)*.25;
 
-  // HIỆN LỜI CHÚC SAU KHI CÂY HÌNH THÀNH
+  // HIỆN LỜI CHÚC
 
   if(elapsed>8 && !messageShown){
-
     messageShown=true;
-
     document.getElementById('message').style.opacity=1;
   }
 
@@ -1953,64 +1576,49 @@ function animate(){
 
 animate();
 
-// =====================================
-// 13. MỞ PHONG THƯ VÀ YÊU CẦU XOAY NGANG
-// =====================================
+// MỞ PHONG THƯ
 
 const envelope=document.getElementById('envelope');
 const introScreen=document.getElementById('intro');
-
 let envelopeOpened=false;
 
 async function requestLandscapeMode(){
-
-  if(window.innerWidth>900)return;
-
-  // Thử khóa màn hình ngang nếu trình duyệt hỗ trợ.
-  // Nếu không hỗ trợ, CSS sẽ tự xoay giao diện.
+  if(
+    window.innerWidth>900 ||
+    !window.matchMedia('(orientation: portrait)').matches
+  ) return;
 
   try{
-
-    if(
-      screen.orientation &&
-      typeof screen.orientation.lock==='function'
-    ){
-
+    if(screen.orientation && screen.orientation.lock){
       await screen.orientation.lock('landscape');
     }
-
   }catch(error){
-
-    // CSS đã xử lý xoay giao diện.
+    // CSS tự xoay giao diện nếu không khóa được.
   }
 
   document.getElementById('rotateHint').classList.remove('show');
 }
 
 function updateRotateHint(){
-
   document.getElementById('rotateHint').classList.remove('show');
-
-  resize();
 }
 
 window.addEventListener('orientationchange',updateRotateHint);
 window.addEventListener('resize',updateRotateHint);
 
-// CHẠM PHONG THƯ
-
 envelope.addEventListener('click',()=>{
-
-  if(envelopeOpened)return;
+  if(envelopeOpened) return;
 
   envelopeOpened=true;
 
   requestLandscapeMode();
 
+  // PHÁT NHẠC MP3 KHI CHẠM MỞ THIỆP
+  playChristmasMusic();
+
   envelope.classList.add('opened');
 
   setTimeout(()=>{
-
     introScreen.classList.add('fade-out');
 
     setTimeout(()=>{
@@ -2020,53 +1628,31 @@ envelope.addEventListener('click',()=>{
   },1500);
 });
 
-// NÚT XEM LẠI
+// XEM LẠI
 
 document.getElementById('replay').addEventListener(
   'click',
   ()=>location.reload()
 );
 
-// =====================================
-// 14. RESPONSIVE - CAMERA ĐIỆN THOẠI
-// =====================================
+// RESPONSIVE
 
 function resize(){
+  const size=getViewportSize();
 
-  const simulatedLandscape=
-    window.innerWidth<=900 &&
-    window.matchMedia('(orientation:portrait)').matches;
-
-  let screenWidth;
-  let screenHeight;
-
-  if(simulatedLandscape){
-
-    screenWidth=window.innerHeight;
-    screenHeight=window.innerWidth;
-
-  }else{
-
-    screenWidth=window.innerWidth;
-    screenHeight=window.innerHeight;
-  }
-
-  camera.aspect=screenWidth/screenHeight;
+  camera.aspect=size.width/size.height;
 
   if(window.innerWidth<=900){
-
     camera.position.set(-1.5,1.2,17.5);
     camera.lookAt(-1.5,0,0);
-
   }else{
-
     camera.position.set(0,2.5,14);
     camera.lookAt(0,0,0);
   }
 
   camera.updateProjectionMatrix();
 
-  renderer.setSize(screenWidth,screenHeight);
+  renderer.setSize(size.width,size.height);
 
   renderer.setPixelRatio(
     Math.min(
@@ -2077,8 +1663,6 @@ function resize(){
 }
 
 window.addEventListener('resize',resize);
-window.addEventListener('orientationchange',resize);
-
 resize();
 
 </script>
