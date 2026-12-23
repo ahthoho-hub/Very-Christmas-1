@@ -2,977 +2,1143 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merry Christmas 2026 ❤️</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <title>Merry Christmas 2026 ❤️</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <!-- Font chữ hỗ trợ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-body {
-  overflow: hidden;
-  background: #020611;
-  font-family: "Be Vietnam Pro", Arial, sans-serif;
-  color: white;
-}
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #080b18;
+      font-family: "Be Vietnam Pro", Arial, sans-serif;
+    }
 
-canvas {
-  position: fixed;
-  inset: 0;
-  display: block;
-  z-index: 1;
-}
+    body {
+      position: relative;
+      color: white;
+    }
 
-#background-glow {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse at 25% 50%,rgba(0,255,220,.09),transparent 40%),
-    radial-gradient(ellipse at 75% 50%,rgba(255,70,170,.09),transparent 40%),
-    radial-gradient(ellipse at center,#102039 0%,#020611 75%);
-}
+    /* =========================
+       NỀN VÀ CÂY THÔNG 3D
+    ========================= */
 
-/* MÀN HÌNH MỞ ĐẦU */
+    #christmas-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      background:
+        radial-gradient(ellipse at 50% 42%, #17203d 0%, #0b1023 48%, #050711 100%);
+    }
 
-#intro {
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  background: radial-gradient(
-    ellipse at center,
-    #10213a 0%,
-    #030814 65%,
-    #01030a 100%
-  );
-  transition: opacity 2s ease;
-  pointer-events: none;
-}
+    #christmas-scene.visible {
+      opacity: 1;
+    }
 
-#intro h1 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(28px,6vw,65px);
-  letter-spacing: 8px;
-  text-align: center;
-  color: #ffe5f3;
-  text-shadow:
-    0 0 15px #ff69b4,
-    0 0 35px #00ffff,
-    0 0 70px #ff69b4;
-  animation: titleIn 2.5s ease both;
-}
+    #christmas-scene canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
 
-#intro p {
-  margin-top: 22px;
-  font-family: "Be Vietnam Pro", sans-serif;
-  letter-spacing: 5px;
-  font-size: 12px;
-  color: #b5faff;
-  animation: titleIn 3s ease both;
-}
+    /* =========================
+       LỜI CHÚC
+    ========================= */
 
-@keyframes titleIn {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-    filter: blur(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
+    #message {
+      position: fixed;
+      z-index: 3;
+      top: 7%;
+      left: 50%;
+      width: min(90%, 650px);
+      transform: translateX(-50%) translateY(20px);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.5s ease, transform 1.5s ease;
+    }
 
-/* LỜI CHÚC */
+    #message.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
-#message {
-  position: fixed;
-  z-index: 3;
-  left: 55%;
-  top: 50%;
-  width: 40%;
-  transform: translateY(-50%);
-  text-align: center;
-  opacity: 0;
-  transition: opacity 2.5s ease;
-  pointer-events: none;
-  padding: 20px;
-}
+    .message-small {
+      color: #f6dba0;
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
 
-#message .small-title {
-  font-family: "Be Vietnam Pro", sans-serif;
-  color: #00e9e9;
-  font-size: 13px;
-  letter-spacing: 5px;
-  margin-bottom: 25px;
-  text-shadow: 0 0 15px #00ffff;
-}
+    .message-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(34px, 7vw, 68px);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #fff3d3;
+      text-shadow: 0 0 25px rgba(255, 206, 117, .35);
+    }
 
-#message h2 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(30px,4.2vw,62px);
-  line-height: 1.3;
-  letter-spacing: 2px;
-  color: #ffe4f2;
-  text-shadow:
-    0 0 12px #ff69b4,
-    0 0 35px rgba(255,105,180,.6);
-}
+    .message-year {
+      color: #e8bd73;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(24px, 4vw, 38px);
+      margin-top: 7px;
+      letter-spacing: 9px;
+    }
 
-#message .line {
-  width: 100px;
-  height: 2px;
-  margin: 30px auto;
-  background: linear-gradient(90deg,#00ffff,#ff69b4);
-  box-shadow: 0 0 15px #ff69b4;
-}
+    .message-line {
+      width: 75px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e7c27e, transparent);
+      margin: 22px auto;
+    }
 
-/* ĐÃ SỬA LỖI FONT TIẾNG VIỆT */
+    .message-content {
+      color: #f7eedd;
+      font-size: clamp(13px, 2.4vw, 17px);
+      line-height: 1.9;
+      font-weight: 300;
+      letter-spacing: 0;
+      padding: 0 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+    }
 
-#message p {
-  font-family: "Be Vietnam Pro", Arial, sans-serif;
-  font-size: clamp(15px,1.7vw,22px);
-  font-weight: 500;
-  line-height: 1.9;
-  letter-spacing: 0;
-  word-spacing: normal;
-  color: #c9faff;
-  text-shadow: 0 0 15px rgba(0,255,255,.5);
-  font-kerning: normal;
-  text-rendering: optimizeLegibility;
-}
+    .message-heart {
+      color: #ff8d9d;
+      font-size: 22px;
+      margin-top: 15px;
+      animation: heartbeat 1.5s infinite;
+    }
 
-#message .heart {
-  display: block;
-  margin-top: 25px;
-  font-size: 30px;
-  animation: heartbeat 1.5s infinite;
-}
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
 
-@keyframes heartbeat {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.2); }
-}
+    /* =========================
+       PHONG THƯ ĐỎ
+    ========================= */
 
-/* NÚT NHẠC */
+    #letter-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at center, rgba(91, 15, 29, .42), transparent 65%),
+        linear-gradient(145deg, #100912, #240b17 55%, #090812);
+      perspective: 1200px;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
 
-#music-btn,
-#replay {
-  position: fixed;
-  z-index: 10;
-  bottom: 25px;
-  color: white;
-  background: rgba(9,19,35,.9);
-  padding: 13px 20px;
-  border-radius: 30px;
-  cursor: pointer;
-  font-family: "Be Vietnam Pro", Arial, sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0;
-  transition: .3s;
-}
+    #letter-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
 
-#music-btn {
-  left: 25px;
-  border: 1px solid #ff8ac7;
-  box-shadow: 0 0 15px rgba(255,105,180,.35);
-}
+    .letter-heading {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      text-align: center;
+      color: #f4d5ad;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-shadow: 0 0 20px rgba(255, 190, 140, .25);
+    }
 
-#music-btn:hover {
-  background: #183047;
-  box-shadow: 0 0 25px #ff69b4;
-}
+    .letter-subheading {
+      position: absolute;
+      top: calc(12% + 48px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      text-align: center;
+      color: rgba(255, 224, 205, .65);
+      font-size: 10px;
+      letter-spacing: 4px;
+    }
 
-#replay {
-  right: 25px;
-  border: 1px solid #00dcdc;
-}
+    .envelope-wrapper {
+      position: relative;
+      width: min(360px, 84vw);
+      height: min(245px, 57vw);
+      min-height: 190px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 25px 35px rgba(0, 0, 0, .45));
+      -webkit-tap-highlight-color: transparent;
+    }
 
-#replay:hover {
-  box-shadow: 0 0 25px #00ffff;
-}
+    .envelope {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
 
-/* RESPONSIVE */
+    /* Tấm thiệp bên trong */
+    .envelope-card {
+      position: absolute;
+      z-index: 2;
+      left: 7%;
+      top: 5%;
+      width: 86%;
+      height: 90%;
+      border-radius: 5px;
+      background:
+        linear-gradient(145deg, #fff8e9, #f3dfbd);
+      color: #8e2636;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 15px;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, .2);
+      transform: translateY(0);
+      transition: transform .75s cubic-bezier(.2, .8, .2, 1);
+    }
 
-@media(max-width:700px) {
-  #message {
-    left: 5%;
-    top: 76%;
-    width: 90%;
-    transform: translateY(-50%);
-    padding: 10px;
-  }
+    .card-decoration {
+      font-size: 22px;
+      margin-bottom: 9px;
+      color: #b58b50;
+    }
 
-  #message .small-title {
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-  }
+    .card-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(25px, 6vw, 35px);
+      line-height: 1.2;
+      color: #9e2639;
+    }
 
-  #message h2 {
-    font-size: 30px;
-  }
+    .card-year {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 19px;
+      letter-spacing: 5px;
+      color: #bd985e;
+      margin-top: 5px;
+    }
 
-  #message .line {
-    margin: 15px auto;
-  }
+    .card-to {
+      font-size: 12px;
+      color: #8b5d4c;
+      margin-top: 12px;
+      letter-spacing: 1px;
+    }
 
-  #message p {
-    font-size: 14px;
-    line-height: 1.8;
-    letter-spacing: 0;
-  }
+    .card-heart {
+      margin-top: 10px;
+      color: #c74355;
+      font-size: 19px;
+    }
 
-  #message .heart {
-    margin-top: 10px;
-    font-size: 22px;
-  }
+    /* Thân phong thư */
+    .envelope-body {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      background: linear-gradient(145deg, #c82e43, #8f142b);
+      border-radius: 5px;
+      clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+      box-shadow: inset 0 0 25px rgba(70, 0, 10, .25);
+    }
 
-  #music-btn,
-  #replay {
-    bottom: 15px;
-    padding: 10px 13px;
-    font-size: 11px;
-  }
+    /* Hai đường gấp phong thư */
+    .envelope-fold-left,
+    .envelope-fold-right {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      pointer-events: none;
+    }
 
-  #music-btn { left: 12px; }
-  #replay { right: 12px; }
-}
-</style>
+    .envelope-fold-left {
+      background: linear-gradient(35deg, #a51d35, #d83b50);
+      clip-path: polygon(0 0, 50% 55%, 0 100%);
+    }
+
+    .envelope-fold-right {
+      background: linear-gradient(-35deg, #8e142b, #c62c43);
+      clip-path: polygon(100% 0, 50% 55%, 100% 100%);
+    }
+
+    /* Nắp phong thư */
+    .envelope-flap {
+      position: absolute;
+      z-index: 5;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 57%;
+      background: linear-gradient(145deg, #ed5360, #b51d37);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform .6s ease;
+      backface-visibility: visible;
+      filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .12));
+    }
+
+    /* Con dấu trái tim */
+    .envelope-seal {
+      position: absolute;
+      z-index: 6;
+      top: 43%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff9b9b, #a91432 75%);
+      border: 2px solid rgba(255, 220, 180, .7);
+      box-shadow: 0 3px 12px rgba(50, 0, 0, .3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffe6c5;
+      font-size: 19px;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+
+    /* Hướng dẫn chạm */
+    .letter-hint {
+      position: absolute;
+      top: calc(100% + 34px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      text-align: center;
+      color: #f2d6bc;
+      font-size: 10px;
+      letter-spacing: 4px;
+      white-space: nowrap;
+      animation: hintPulse 1.8s infinite;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: .45; }
+      50% { opacity: 1; }
+    }
+
+    /* Trạng thái mở thư */
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-wrapper.opened .envelope-card {
+      transform: translateY(-180px);
+      transition-delay: .12s;
+    }
+
+    .envelope-wrapper.opened .envelope-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.5);
+    }
+
+    .envelope-wrapper.opened .letter-hint {
+      opacity: 0;
+    }
+
+    /* Nút xem lại */
+    #replay-button {
+      position: fixed;
+      z-index: 10;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 1px solid rgba(238, 208, 160, .45);
+      border-radius: 30px;
+      background: rgba(12, 17, 35, .55);
+      color: #f5dfb5;
+      padding: 10px 20px;
+      font-family: "Be Vietnam Pro", Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .5s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    #replay-button.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #music-frame {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      left: -10px;
+      bottom: -10px;
+    }
+
+    @media (max-width: 600px) {
+      .letter-heading {
+        top: 15%;
+      }
+
+      .letter-subheading {
+        top: calc(15% + 42px);
+        letter-spacing: 3px;
+      }
+
+      .envelope-wrapper.opened .envelope-card {
+        transform: translateY(-145px);
+      }
+
+      #message {
+        top: 6%;
+      }
+
+      .message-small {
+        letter-spacing: 3px;
+        font-size: 9px;
+      }
+
+      .message-line {
+        margin: 15px auto;
+      }
+
+      .message-content {
+        line-height: 1.75;
+      }
+    }
+
+    @media (max-height: 550px) {
+      .letter-heading {
+        top: 5%;
+      }
+
+      .letter-subheading {
+        top: calc(5% + 40px);
+      }
+
+      .envelope-wrapper {
+        transform: scale(.78);
+      }
+
+      #message {
+        top: 3%;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div id="background-glow"></div>
+  <!-- CẢNH CÂY THÔNG 3D -->
+  <div id="christmas-scene"></div>
 
-<!-- MÀN HÌNH MỞ ĐẦU -->
+  <!-- LỜI CHÚC -->
+  <section id="message">
+    <div class="message-small">A magical Christmas night</div>
 
-<div id="intro">
-  <h1>MERRY CHRISTMAS</h1>
-  <p>LET THE MAGIC BEGIN</p>
-</div>
+    <h1 class="message-title">Merry Christmas</h1>
 
-<!-- LỜI CHÚC -->
+    <div class="message-year">2026</div>
 
-<div id="message">
-  <div class="small-title">A MAGICAL CHRISTMAS NIGHT</div>
+    <div class="message-line"></div>
 
-  <h2>
-    Merry<br>
-    Christmas<br>
-    2026
-  </h2>
+    <p class="message-content">
+      Chúc Nọc Nọc và gia đình một mùa Noel thật ấm áp,
+      hạnh phúc và ngập tràn yêu thương.
+      <br>
+      Mong mọi điều tốt đẹp nhất sẽ đến với mọi người.
+    </p>
 
-  <div class="line"></div>
+    <div class="message-heart">♥</div>
+  </section>
 
-  <p>
-    Chúc Nọc Nọc và gia đình<br>
-    một mùa Noel thật ấm áp,<br>
-    hạnh phúc và ngập tràn yêu thương.
-  </p>
+  <!-- MÀN HÌNH PHONG THƯ -->
+  <section id="letter-screen">
 
-  <span class="heart">💗</span>
-</div>
+    <div class="letter-heading">A Christmas Letter</div>
+    <div class="letter-subheading">A LITTLE SURPRISE FOR YOU</div>
 
-<button id="music-btn">♫ Đang tải nhạc...</button>
-<button id="replay">⟳ Xem lại</button>
+    <div class="envelope-wrapper" id="envelope">
 
-<!-- YOUTUBE PLAYER ẨN -->
+      <div class="envelope">
 
-<div id="youtube-player"
-style="position:fixed;width:200px;height:200px;left:-1000px;top:-1000px;opacity:0;pointer-events:none;overflow:hidden">
-</div>
+        <!-- Thiệp nằm bên trong -->
+        <div class="envelope-card">
+          <div class="card-decoration">✦ ❄ ✦</div>
+          <div class="card-title">Merry Christmas</div>
+          <div class="card-year">2026</div>
+          <div class="card-to">Gửi Nọc Nọc thân yêu!</div>
+          <div class="card-heart">♥</div>
+        </div>
 
-<script>
-let player;
-let musicReady = false;
-let musicPlaying = false;
-let soundEnabled = false;
-let soundAttempted = false;
+        <!-- Thân thư -->
+        <div class="envelope-body"></div>
 
-function updateMusicButton() {
-  const button = document.getElementById("music-btn");
+        <!-- Nếp gấp -->
+        <div class="envelope-fold-left"></div>
+        <div class="envelope-fold-right"></div>
 
-  if (!button) return;
+        <!-- Nắp thư -->
+        <div class="envelope-flap"></div>
 
-  if (musicPlaying && soundEnabled) {
-    button.textContent = "Ⅱ Tắt nhạc";
-  } else if (musicPlaying) {
-    button.textContent = "♫ Bật âm thanh";
-  } else if (!musicReady) {
-    button.textContent = "♫ Đang tải nhạc...";
-  } else {
-    button.textContent = "♫ Bật nhạc Noel";
-  }
-}
+        <!-- Con dấu -->
+        <div class="envelope-seal">♥</div>
 
-window.onYouTubeIframeAPIReady = function() {
+      </div>
 
-  player = new YT.Player("youtube-player", {
-    height: "200",
-    width: "200",
-    videoId: "BMaO6VjiMfs",
+      <div class="letter-hint">CHẠM ĐỂ MỞ THIỆP</div>
+    </div>
+  </section>
 
-    playerVars: {
-      autoplay: 1,
-      controls: 0,
-      loop: 1,
-      playlist: "BMaO6VjiMfs",
-      playsinline: 1,
-      rel: 0
-    },
+  <!-- NÚT XEM LẠI -->
+  <button id="replay-button">⟳ Xem lại</button>
 
-    events: {
+  <!-- YOUTUBE PLAYER -->
+  <div id="music-frame">
+    <div id="youtube-player"></div>
+  </div>
 
-      onReady: function(event) {
+  <!-- YOUTUBE IFRAME API -->
+  <script>
+    let player;
+    let youtubeReady = false;
+    let userHasOpenedLetter = false;
 
-        musicReady = true;
+    // Tải YouTube API
+    const youtubeScript = document.createElement("script");
+    youtubeScript.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(youtubeScript);
 
-        event.target.setVolume(65);
-        event.target.unMute();
-        soundEnabled = true;
-        event.target.playVideo();
+    // Khởi tạo trình phát nhạc
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player("youtube-player", {
+        width: "1",
+        height: "1",
+        videoId: "BMaO6VjiMfs",
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: function () {
+            youtubeReady = true;
 
-        setTimeout(function() {
-
-          if (!player) return;
-
-          if (player.getPlayerState() !== YT.PlayerState.PLAYING) {
-
-            soundEnabled = false;
-            player.mute();
-            player.playVideo();
-
-            updateMusicButton();
+            // Nếu người dùng đã chạm mở thư trước khi YouTube tải xong
+            if (userHasOpenedLetter) {
+              startMusic();
+            }
           }
-
-        },1800);
-
-        updateMusicButton();
-      },
-
-      onStateChange: function(event) {
-
-        if (event.data === YT.PlayerState.PLAYING) {
-          musicPlaying = true;
-          updateMusicButton();
         }
+      });
+    };
 
-        if (
-          event.data === YT.PlayerState.PAUSED ||
-          event.data === YT.PlayerState.ENDED
-        ) {
-          musicPlaying = false;
-          updateMusicButton();
-        }
-      },
+    function startMusic() {
+      if (!youtubeReady || !player) return;
 
-      onError: function() {
-        document.getElementById("music-btn").textContent =
-          "Không phát được nhạc";
+      try {
+        player.unMute();
+        player.setVolume(75);
+        player.playVideo();
+      } catch (error) {
+        console.log("Không thể phát nhạc:", error);
       }
     }
-  });
-};
+  </script>
 
-/* TẢI YOUTUBE API */
+  <!-- THREE.JS: CÂY THÔNG NOEL 3D -->
+  <script type="module">
+    import * as THREE from
+      "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
-const youtubeScript = document.createElement("script");
-youtubeScript.src = "https://www.youtube.com/iframe_api";
-document.head.appendChild(youtubeScript);
+    const sceneContainer = document.getElementById("christmas-scene");
 
-/* BẬT TIẾNG KHI NGƯỜI XEM TƯƠNG TÁC */
+    const scene = new THREE.Scene();
 
-function enableSoundFromInteraction(event) {
+    scene.fog = new THREE.FogExp2(0x080b18, 0.035);
 
-  if (!musicReady || !player || soundAttempted) return;
-
-  if (
-    event &&
-    event.target &&
-    event.target.closest &&
-    event.target.closest("#music-btn")
-  ) return;
-
-  soundAttempted = true;
-  soundEnabled = true;
-
-  player.setVolume(65);
-  player.unMute();
-  player.playVideo();
-
-  updateMusicButton();
-
-  document.removeEventListener(
-    "pointerdown",
-    enableSoundFromInteraction,
-    true
-  );
-
-  document.removeEventListener(
-    "keydown",
-    enableSoundFromInteraction,
-    true
-  );
-}
-
-document.addEventListener(
-  "pointerdown",
-  enableSoundFromInteraction,
-  true
-);
-
-document.addEventListener(
-  "keydown",
-  enableSoundFromInteraction,
-  true
-);
-
-/* NÚT BẬT TẮT NHẠC */
-
-document.getElementById("music-btn").addEventListener(
-  "click",
-  function() {
-
-    if (!musicReady || !player) {
-      this.textContent = "Đang tải nhạc...";
-      return;
-    }
-
-    if (musicPlaying && soundEnabled) {
-
-      player.mute();
-      soundEnabled = false;
-
-    } else {
-
-      player.setVolume(65);
-      player.unMute();
-      player.playVideo();
-
-      soundEnabled = true;
-      soundAttempted = true;
-    }
-
-    updateMusicButton();
-  }
-);
-</script>
-
-<script type="module">
-
-import * as THREE from
-"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
-
-/* 1. KHỞI TẠO KHÔNG GIAN 3D */
-
-const scene = new THREE.Scene();
-
-scene.fog = new THREE.FogExp2(0x020611,0.018);
-
-const camera = new THREE.PerspectiveCamera(
-  45,
-  window.innerWidth/window.innerHeight,
-  0.1,
-  100
-);
-
-camera.position.set(0,2.5,14);
-camera.lookAt(0,0,0);
-
-const renderer = new THREE.WebGLRenderer({
-  antialias: true,
-  alpha: true
-});
-
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.5;
-
-document.body.appendChild(renderer.domElement);
-
-scene.add(new THREE.AmbientLight(0xffffff,0.5));
-
-const clock = new THREE.Clock();
-
-/* 2. CẤU HÌNH CÂY THÔNG */
-
-const TREE_X = -3.2;
-const TREE_HEIGHT = 7;
-const TREE_RADIUS = 2.65;
-const PARTICLE_COUNT = 6500;
-
-const colors = [
-  new THREE.Color(0xff69b4),
-  new THREE.Color(0xffb6d9),
-  new THREE.Color(0xff1493),
-  new THREE.Color(0x00ffff),
-  new THREE.Color(0x00ff99),
-  new THREE.Color(0x32aaff)
-];
-
-const positions = new Float32Array(PARTICLE_COUNT*3);
-const startPositions = new Float32Array(PARTICLE_COUNT*3);
-const colorArray = new Float32Array(PARTICLE_COUNT*3);
-
-const phases = new Float32Array(PARTICLE_COUNT);
-const speeds = new Float32Array(PARTICLE_COUNT);
-const delays = new Float32Array(PARTICLE_COUNT);
-
-/* 3. TẠO 6500 HẠT SÁNG */
-
-for (let i=0;i<PARTICLE_COUNT;i++) {
-
-  const k=i*3;
-
-  const y=Math.random()*TREE_HEIGHT;
-  const ratio=y/TREE_HEIGHT;
-
-  const radius=TREE_RADIUS*(1-ratio);
-
-  const angle=Math.random()*Math.PI*2+y*3.5;
-  const r=radius*Math.sqrt(0.12+Math.random()*0.88);
-
-  positions[k]=TREE_X+Math.cos(angle)*r;
-  positions[k+1]=y-3.5;
-  positions[k+2]=Math.sin(angle)*r;
-
-  startPositions[k]=TREE_X+(Math.random()-0.5)*2;
-  startPositions[k+1]=-5-Math.random()*1.5;
-  startPositions[k+2]=(Math.random()-0.5)*2;
-
-  const color=colors[Math.floor(Math.random()*colors.length)];
-
-  colorArray[k]=color.r;
-  colorArray[k+1]=color.g;
-  colorArray[k+2]=color.b;
-
-  phases[i]=Math.random()*Math.PI*2;
-  speeds[i]=0.7+Math.random()*1.3;
-  delays[i]=Math.random()*0.55;
-}
-
-const geometry=new THREE.BufferGeometry();
-
-geometry.setAttribute(
-  "position",
-  new THREE.BufferAttribute(startPositions.slice(),3)
-);
-
-geometry.setAttribute(
-  "color",
-  new THREE.BufferAttribute(colorArray,3)
-);
-
-const material=new THREE.PointsMaterial({
-  size:0.075,
-  vertexColors:true,
-  transparent:true,
-  opacity:1,
-  blending:THREE.AdditiveBlending,
-  depthWrite:false,
-  sizeAttenuation:true
-});
-
-const tree=new THREE.Points(geometry,material);
-scene.add(tree);
-
-/* 4. ÁNH SÁNG */
-
-const glow=new THREE.PointLight(0x00ffff,0,12);
-glow.position.set(TREE_X,0,0);
-scene.add(glow);
-
-const pinkGlow=new THREE.PointLight(0xff69b4,0,10);
-pinkGlow.position.set(TREE_X,1,0);
-scene.add(pinkGlow);
-
-/* 5. NGÔI SAO ĐỈNH CÂY */
-
-const starShape=new THREE.Shape();
-
-for(let i=0;i<10;i++) {
-
-  const angle=Math.PI/2+i*Math.PI/5;
-  const radius=i%2===0?0.48:0.21;
-
-  const x=Math.cos(angle)*radius;
-  const y=Math.sin(angle)*radius;
-
-  if(i===0) starShape.moveTo(x,y);
-  else starShape.lineTo(x,y);
-}
-
-starShape.closePath();
-
-const starGeometry=new THREE.ExtrudeGeometry(starShape,{
-  depth:0.12,
-  bevelEnabled:true,
-  bevelSegments:3,
-  steps:1,
-  bevelSize:0.04,
-  bevelThickness:0.04
-});
-
-const starMaterial=new THREE.MeshStandardMaterial({
-  color:0xffc7e8,
-  emissive:0xff69b4,
-  emissiveIntensity:0
-});
-
-const star=new THREE.Mesh(starGeometry,starMaterial);
-
-star.position.set(TREE_X,3.9,0);
-star.scale.setScalar(0.001);
-
-scene.add(star);
-
-const starLight=new THREE.PointLight(0xffb6d9,0,15);
-starLight.position.set(TREE_X,4.1,0);
-scene.add(starLight);
-
-/* 6. DẢI SÁNG XOẮN QUANH CÂY */
-
-const lightRings=[];
-
-for(let j=0;j<4;j++) {
-
-  const points=[];
-
-  for(let i=0;i<=600;i++) {
-
-    const t=i/600;
-
-    const angle=t*Math.PI*2*3.5+j*1.5;
-    const y=-3.4+t*6.8;
-    const radius=TREE_RADIUS*(1-t)*0.98+0.08;
-
-    points.push(new THREE.Vector3(
-      TREE_X+Math.cos(angle)*radius,
-      y,
-      Math.sin(angle)*radius
-    ));
-  }
-
-  const ringGeometry=new THREE.BufferGeometry()
-    .setFromPoints(points);
-
-  const ringMaterial=new THREE.LineBasicMaterial({
-    color:j%2===0?0xff69b4:0x00ffff,
-    transparent:true,
-    opacity:0,
-    blending:THREE.AdditiveBlending
-  });
-
-  const ring=new THREE.Line(ringGeometry,ringMaterial);
-
-  scene.add(ring);
-  lightRings.push(ring);
-}
-
-/* 7. TUYẾT RƠI */
-
-const SNOW_COUNT=1200;
-
-const snowPositions=new Float32Array(SNOW_COUNT*3);
-const snowSpeeds=new Float32Array(SNOW_COUNT);
-
-for(let i=0;i<SNOW_COUNT;i++) {
-
-  snowPositions[i*3]=(Math.random()-0.5)*18;
-  snowPositions[i*3+1]=Math.random()*14-5;
-  snowPositions[i*3+2]=(Math.random()-0.5)*14;
-
-  snowSpeeds[i]=0.5+Math.random()*1.5;
-}
-
-const snowGeometry=new THREE.BufferGeometry();
-
-snowGeometry.setAttribute(
-  "position",
-  new THREE.BufferAttribute(snowPositions,3)
-);
-
-const snow=new THREE.Points(
-  snowGeometry,
-  new THREE.PointsMaterial({
-    color:0xffffff,
-    size:0.035,
-    transparent:true,
-    opacity:0.8,
-    blending:THREE.AdditiveBlending
-  })
-);
-
-scene.add(snow);
-
-/* 8. ĐỐM SÁNG PHỤ */
-
-const SPARKLE_COUNT=500;
-
-const sparklePositions=new Float32Array(SPARKLE_COUNT*3);
-
-for(let i=0;i<SPARKLE_COUNT;i++) {
-
-  sparklePositions[i*3]=(Math.random()-0.5)*15;
-  sparklePositions[i*3+1]=(Math.random()-0.5)*12;
-  sparklePositions[i*3+2]=(Math.random()-0.5)*10;
-}
-
-const sparkleGeometry=new THREE.BufferGeometry();
-
-sparkleGeometry.setAttribute(
-  "position",
-  new THREE.BufferAttribute(sparklePositions,3)
-);
-
-const sparkleMaterial=new THREE.PointsMaterial({
-  color:0xffb6d9,
-  size:0.045,
-  transparent:true,
-  opacity:0.8,
-  blending:THREE.AdditiveBlending
-});
-
-const sparkles=new THREE.Points(
-  sparkleGeometry,
-  sparkleMaterial
-);
-
-scene.add(sparkles);
-
-/* 9. MẶT ĐẤT PHẢN CHIẾU */
-
-const floor=new THREE.Mesh(
-  new THREE.CircleGeometry(7,80),
-  new THREE.MeshBasicMaterial({
-    color:0x102b37,
-    transparent:true,
-    opacity:0.25
-  })
-);
-
-floor.rotation.x=-Math.PI/2;
-floor.position.set(TREE_X,-3.6,0);
-
-scene.add(floor);
-
-/* 10. HÀM CHUYỂN ĐỘNG */
-
-function easeOut(t) {
-  return 1-Math.pow(1-t,3);
-}
-
-function smoothStep(t) {
-  return t*t*(3-2*t);
-}
-
-let messageShown=false;
-
-/* 11. HOẠT CẢNH CHÍNH */
-
-function animate() {
-
-  requestAnimationFrame(animate);
-
-  const delta=Math.min(clock.getDelta(),0.04);
-  const elapsed=clock.elapsedTime;
-
-  const current=geometry.attributes.position.array;
-
-  const buildDuration=7;
-
-  /* HẠT SÁNG BAY TỪ DƯỚI LÊN */
-
-  for(let i=0;i<PARTICLE_COUNT;i++) {
-
-    const k=i*3;
-
-    const localTime=Math.max(
-      0,
-      Math.min(1,(elapsed/buildDuration-delays[i])/0.45)
+    const camera = new THREE.PerspectiveCamera(
+      48,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100
     );
 
-    const t=smoothStep(localTime);
+    camera.position.set(0, 1.2, 13);
+    camera.lookAt(0, 3.5, 0);
 
-    const targetY=positions[k+1];
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true
+    });
 
-    const spiralAngle=phases[i]+elapsed*2.5*speeds[i];
-
-    const targetRadius=TREE_RADIUS*
-      (1-(targetY+3.5)/TREE_HEIGHT);
-
-    const movingRadius=targetRadius*(1-t)+0.08*t;
-
-    const movingX=TREE_X+Math.cos(spiralAngle)*movingRadius;
-    const movingZ=Math.sin(spiralAngle)*movingRadius;
-
-    const startX=startPositions[k];
-    const startZ=startPositions[k+2];
-
-    current[k]=startX*(1-t)+movingX*t;
-    current[k+1]=-4.2+(targetY+4.2)*t;
-    current[k+2]=startZ*(1-t)+movingZ*t;
-
-    if(localTime>=1) {
-
-      const twinkle=Math.sin(
-        elapsed*speeds[i]*2+phases[i]
-      )*0.018;
-
-      current[k]=positions[k]+twinkle;
-      current[k+1]=positions[k+1];
-
-      current[k+2]=positions[k+2]+
-        Math.cos(elapsed*speeds[i]+phases[i])*0.018;
-    }
-  }
-
-  geometry.attributes.position.needsUpdate=true;
-
-  /* NGÔI SAO XUẤT HIỆN */
-
-  const starProgress=Math.max(
-    0,
-    Math.min(1,(elapsed-6)/2)
-  );
-
-  star.scale.setScalar(
-    0.001+easeOut(starProgress)*1.15
-  );
-
-  starMaterial.emissiveIntensity=
-    starProgress*(2.2+Math.sin(elapsed*3)*0.5);
-
-  star.rotation.z=Math.sin(elapsed)*0.08;
-
-  starLight.intensity=starProgress*4;
-
-  /* VÒNG SÁNG XOẮN */
-
-  lightRings.forEach((ring,i)=> {
-
-    const reveal=Math.max(
-      0,
-      Math.min(1,(elapsed-4-i*0.4)/3)
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio, 2)
     );
 
-    ring.material.opacity=reveal*0.65;
+    renderer.setSize(
+      window.innerWidth,
+      window.innerHeight
+    );
 
-    ring.rotation.y=elapsed*0.12*
-      (i%2===0?1:-1);
-  });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-  /* ÁNH SÁNG */
+    sceneContainer.appendChild(renderer.domElement);
 
-  glow.intensity=Math.max(0,(elapsed-5)/2)*2.2;
-  pinkGlow.intensity=Math.max(0,(elapsed-5)/2)*1.7;
+    /* ÁNH SÁNG */
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    scene.add(ambientLight);
 
-  /* TUYẾT RƠI */
+    const warmLight = new THREE.PointLight(0xffc66d, 3, 18);
+    warmLight.position.set(0, 5, 3);
+    scene.add(warmLight);
 
-  const snowArray=snowGeometry.attributes.position.array;
+    const blueLight = new THREE.PointLight(0x527cff, 2, 20);
+    blueLight.position.set(-5, 4, -3);
+    scene.add(blueLight);
 
-  for(let i=0;i<SNOW_COUNT;i++) {
+    /* NHÓM CÂY THÔNG */
+    const treeGroup = new THREE.Group();
+    scene.add(treeGroup);
 
-    snowArray[i*3+1]-=snowSpeeds[i]*delta;
+    const particleCount = 6500;
 
-    snowArray[i*3]+=
-      Math.sin(elapsed+i)*delta*0.12;
+    const particlePositions = new Float32Array(particleCount * 3);
+    const particleColors = new Float32Array(particleCount * 3);
+    const particleSizes = new Float32Array(particleCount);
 
-    if(snowArray[i*3+1]<-6) {
-      snowArray[i*3+1]=8;
+    const colorOptions = [
+      new THREE.Color(0xffd477),
+      new THREE.Color(0xffe9ae),
+      new THREE.Color(0xffffff),
+      new THREE.Color(0xe8b85f),
+      new THREE.Color(0x8fd9ff),
+      new THREE.Color(0xff7187)
+    ];
+
+    const treeHeight = 7.2;
+    const treeRadius = 2.45;
+
+    const random = Math.random;
+
+    // Tạo các đốm sáng hình thành thân cây từ dưới lên trên
+    for (let i = 0; i < particleCount; i++) {
+      const heightRatio = random();
+
+      const y = heightRatio * treeHeight;
+
+      const radius =
+        (1 - heightRatio) * treeRadius *
+        (0.75 + random() * 0.25);
+
+      const angle = random() * Math.PI * 2;
+
+      const x = Math.cos(angle) * radius;
+      const z = Math.sin(angle) * radius;
+
+      particlePositions[i * 3] = x;
+      particlePositions[i * 3 + 1] = y;
+      particlePositions[i * 3 + 2] = z;
+
+      const color =
+        colorOptions[Math.floor(random() * colorOptions.length)];
+
+      particleColors[i * 3] = color.r;
+      particleColors[i * 3 + 1] = color.g;
+      particleColors[i * 3 + 2] = color.b;
+
+      particleSizes[i] = 1.5 + random() * 3.5;
     }
-  }
 
-  snowGeometry.attributes.position.needsUpdate=true;
+    const treeGeometry = new THREE.BufferGeometry();
 
-  /* CAMERA CHUYỂN ĐỘNG NHẸ */
+    treeGeometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(particlePositions, 3)
+    );
 
-  const angle=elapsed*0.055;
+    treeGeometry.setAttribute(
+      "color",
+      new THREE.BufferAttribute(particleColors, 3)
+    );
 
-  camera.position.x=Math.sin(angle)*0.5;
-  camera.position.y=2.5+Math.sin(elapsed*0.3)*0.2;
-  camera.position.z=14+Math.cos(angle)*0.3;
+    treeGeometry.setAttribute(
+      "size",
+      new THREE.BufferAttribute(particleSizes, 1)
+    );
 
-  camera.lookAt(0,0,0);
+    const treeMaterial = new THREE.PointsMaterial({
+      size: 0.055,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.95,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      sizeAttenuation: true
+    });
 
-  /* ĐỐM SÁNG LẤP LÁNH */
+    const treeParticles = new THREE.Points(
+      treeGeometry,
+      treeMaterial
+    );
 
-  sparkleMaterial.opacity=
-    0.5+Math.sin(elapsed*1.8)*0.25;
+    treeGroup.add(treeParticles);
 
-  /* HIỆN LỜI CHÚC */
+    /* DẢI SÁNG XOẮN QUANH CÂY */
+    const spiralPoints = [];
 
-  if(elapsed>8&&!messageShown) {
+    const spiralTurns = 5.5;
+    const spiralSegments = 1200;
 
-    messageShown=true;
+    for (let i = 0; i < spiralSegments; i++) {
+      const t = i / (spiralSegments - 1);
 
-    document.getElementById("intro").style.opacity=0;
+      const y = t * treeHeight + 0.12;
+      const radius = (1 - t) * treeRadius * 1.04 + 0.08;
+      const angle = t * Math.PI * 2 * spiralTurns;
 
-    setTimeout(()=> {
-      document.getElementById("intro").style.display="none";
-      document.getElementById("message").style.opacity=1;
-    },2000);
-  }
+      spiralPoints.push(
+        Math.cos(angle) * radius,
+        y,
+        Math.sin(angle) * radius
+      );
+    }
 
-  renderer.render(scene,camera);
-}
+    const spiralGeometry = new THREE.BufferGeometry();
 
-animate();
+    spiralGeometry.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(spiralPoints, 3)
+    );
 
-/* 12. XEM LẠI */
+    const spiralMaterial = new THREE.LineBasicMaterial({
+      color: 0xffd88c,
+      transparent: true,
+      opacity: 0.8,
+      blending: THREE.AdditiveBlending
+    });
 
-document.getElementById("replay").addEventListener(
-  "click",
-  ()=>location.reload()
-);
+    const spiralLine = new THREE.Line(
+      spiralGeometry,
+      spiralMaterial
+    );
 
-/* 13. RESPONSIVE */
+    treeGroup.add(spiralLine);
 
-function resize() {
+    /* CÁC ĐỐM SÁNG TRÊN DẢI XOẮN */
+    const spiralGlowCount = 320;
 
-  camera.aspect=window.innerWidth/window.innerHeight;
+    const glowPositions = new Float32Array(spiralGlowCount * 3);
 
-  if(window.innerWidth<=700) {
-    camera.position.set(-1.5,1.5,19);
-    camera.lookAt(-1.5,0,0);
-  } else {
-    camera.position.set(0,2.5,14);
-    camera.lookAt(0,0,0);
-  }
+    for (let i = 0; i < spiralGlowCount; i++) {
+      const t = random();
 
-  camera.updateProjectionMatrix();
+      const y = t * treeHeight + 0.12;
+      const radius = (1 - t) * treeRadius * 1.04 + 0.08;
+      const angle = t * Math.PI * 2 * spiralTurns;
 
-  renderer.setSize(
-    window.innerWidth,
-    window.innerHeight
-  );
+      glowPositions[i * 3] = Math.cos(angle) * radius;
+      glowPositions[i * 3 + 1] = y;
+      glowPositions[i * 3 + 2] = Math.sin(angle) * radius;
+    }
 
-  renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio,2)
-  );
-}
+    const glowGeometry = new THREE.BufferGeometry();
 
-window.addEventListener("resize",resize);
+    glowGeometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(glowPositions, 3)
+    );
 
-resize();
+    const glowMaterial = new THREE.PointsMaterial({
+      color: 0xffe6ad,
+      size: 0.075,
+      transparent: true,
+      opacity: 1,
+      blending: THREE.AdditiveBlending
+    });
 
-</script>
+    const spiralGlow = new THREE.Points(
+      glowGeometry,
+      glowMaterial
+    );
+
+    treeGroup.add(spiralGlow);
+
+    /* NGÔI SAO TRÊN ĐỈNH CÂY */
+    const starGeometry = new THREE.OctahedronGeometry(0.24, 1);
+
+    const starMaterial = new THREE.MeshBasicMaterial({
+      color: 0xffe2a0
+    });
+
+    const star = new THREE.Mesh(starGeometry, starMaterial);
+
+    star.position.set(0, treeHeight + 0.35, 0);
+
+    treeGroup.add(star);
+
+    const starLight = new THREE.PointLight(0xffd27d, 4, 5);
+    starLight.position.copy(star.position);
+    treeGroup.add(starLight);
+
+    /* HÀO QUANG SAO */
+    const starHalo = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        color: 0xffd98c,
+        transparent: true,
+        opacity: 0.45,
+        blending: THREE.AdditiveBlending
+      })
+    );
+
+    starHalo.position.copy(star.position);
+    starHalo.scale.set(1.4, 1.4, 1);
+
+    treeGroup.add(starHalo);
+
+    /* TUYẾT RƠI */
+    const snowCount = 1500;
+    const snowPositions = new Float32Array(snowCount * 3);
+    const snowSpeeds = new Float32Array(snowCount);
+
+    for (let i = 0; i < snowCount; i++) {
+      snowPositions[i * 3] = (random() - 0.5) * 18;
+      snowPositions[i * 3 + 1] = random() * 12;
+      snowPositions[i * 3 + 2] = (random() - 0.5) * 12;
+
+      snowSpeeds[i] = 0.006 + random() * 0.018;
+    }
+
+    const snowGeometry = new THREE.BufferGeometry();
+
+    snowGeometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(snowPositions, 3)
+    );
+
+    const snowMaterial = new THREE.PointsMaterial({
+      color: 0xffffff,
+      size: 0.035,
+      transparent: true,
+      opacity: 0.8,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+
+    const snow = new THREE.Points(
+      snowGeometry,
+      snowMaterial
+    );
+
+    scene.add(snow);
+
+    /* CÁC ĐỐM SÁNG BAY XUNG QUANH */
+    const sparkCount = 180;
+
+    const sparkPositions = new Float32Array(sparkCount * 3);
+    const sparkSpeeds = new Float32Array(sparkCount);
+
+    for (let i = 0; i < sparkCount; i++) {
+      sparkPositions[i * 3] = (random() - 0.5) * 9;
+      sparkPositions[i * 3 + 1] = random() * 9;
+      sparkPositions[i * 3 + 2] = (random() - 0.5) * 5;
+
+      sparkSpeeds[i] = 0.003 + random() * 0.012;
+    }
+
+    const sparkGeometry = new THREE.BufferGeometry();
+
+    sparkGeometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(sparkPositions, 3)
+    );
+
+    const sparkMaterial = new THREE.PointsMaterial({
+      color: 0xffd78c,
+      size: 0.045,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending
+    });
+
+    const sparks = new THREE.Points(
+      sparkGeometry,
+      sparkMaterial
+    );
+
+    scene.add(sparks);
+
+    /* MẶT ĐẤT ÁNH SÁNG */
+    const floorGeometry = new THREE.CircleGeometry(4.5, 80);
+
+    const floorMaterial = new THREE.MeshBasicMaterial({
+      color: 0x27304d,
+      transparent: true,
+      opacity: 0.18,
+      side: THREE.DoubleSide
+    });
+
+    const floor = new THREE.Mesh(
+      floorGeometry,
+      floorMaterial
+    );
+
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.08;
+
+    scene.add(floor);
+
+    /* VÒNG SÁNG DƯỚI GỐC CÂY */
+    const ringGeometry = new THREE.RingGeometry(2.3, 2.34, 100);
+
+    const ringMaterial = new THREE.MeshBasicMaterial({
+      color: 0xdcb56f,
+      transparent: true,
+      opacity: 0.55,
+      side: THREE.DoubleSide
+    });
+
+    const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = -0.04;
+
+    scene.add(ring);
+
+    /* ĐIỀU CHỈNH VỊ TRÍ CÂY */
+    treeGroup.position.y = 0.15;
+
+    /* TIẾN TRÌNH HIỆN CÂY */
+    let revealProgress = 0;
+    let animationStarted = false;
+
+    const originalPositions = treeGeometry.attributes.position.array;
+    const animatedPositions = new Float32Array(originalPositions.length);
+
+    for (let i = 0; i < originalPositions.length; i++) {
+      animatedPositions[i] = originalPositions[i];
+    }
+
+    // Ban đầu các hạt nằm phía dưới chân cây
+    for (let i = 0; i < particleCount; i++) {
+      animatedPositions[i * 3 + 1] = -1.5;
+    }
+
+    treeGeometry.attributes.position.array.set(animatedPositions);
+    treeGeometry.attributes.position.needsUpdate = true;
+
+    function revealTree() {
+      if (revealProgress < 1) {
+        revealProgress += 0.0035;
+
+        const progress = Math.min(revealProgress, 1);
+
+        for (let i = 0; i < particleCount; i++) {
+          const targetY = originalPositions[i * 3 + 1];
+          const threshold = progress * (treeHeight + 0.5);
+
+          const localProgress = THREE.MathUtils.clamp(
+            (threshold - targetY + 0.4) / 0.8,
+            0,
+            1
+          );
+
+          const eased = localProgress * localProgress *
+            (3 - 2 * localProgress);
+
+          animatedPositions[i * 3] =
+            originalPositions[i * 3] * eased;
+
+          animatedPositions[i * 3 + 1] =
+            -1.5 + (targetY + 1.5) * eased;
+
+          animatedPositions[i * 3 + 2] =
+            originalPositions[i * 3 + 2] * eased;
+        }
+
+        treeGeometry.attributes.position.needsUpdate = true;
+      }
+    }
+
+    /* CHUYỂN ĐỘNG */
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const elapsed = clock.getElapsedTime();
+
+      if (animationStarted) {
+        revealTree();
+      }
+
+      // Cây thông xoay nhẹ
+      treeGroup.rotation.y = Math.sin(elapsed * 0.18) * 0.09;
+
+      // Ánh sáng trên ngôi sao nhấp nháy
+      const pulse = 1 + Math.sin(elapsed * 3) * 0.15;
+
+      star.scale.setScalar(pulse);
+      starHalo.scale.set(1.4 * pulse, 1.4 * pulse, 1);
+
+      starLight.intensity = 3 + Math.sin(elapsed * 4) * 1.2;
+
+      // Dải sáng chuyển động nhẹ
+      spiralMaterial.opacity =
+        0.55 + Math.sin(elapsed * 2) * 0.2;
+
+      // Tuyết rơi
+      const snowArray = snowGeometry.attributes.position.array;
+
+      for (let i = 0; i < snowCount; i++) {
+        snowArray[i * 3 + 1] -= snowSpeeds[i];
+
+        snowArray[i * 3] +=
+          Math.sin(elapsed + i) * 0.0015;
+
+        if (snowArray[i * 3 + 1] < -1) {
+          snowArray[i * 3 + 1] = 11;
+          snowArray[i * 3] = (random() - 0.5) * 18;
+        }
+      }
+
+      snowGeometry.attributes.position.needsUpdate = true;
+
+      // Đốm sáng bay lên
+      const sparkArray = sparkGeometry.attributes.position.array;
+
+      for (let i = 0; i < sparkCount; i++) {
+        sparkArray[i * 3 + 1] += sparkSpeeds[i];
+
+        sparkArray[i * 3] +=
+          Math.sin(elapsed * 1.2 + i) * 0.002;
+
+        if (sparkArray[i * 3 + 1] > 9) {
+          sparkArray[i * 3 + 1] = -0.5;
+          sparkArray[i * 3] = (random() - 0.5) * 9;
+        }
+      }
+
+      sparkGeometry.attributes.position.needsUpdate = true;
+
+      // Hiệu ứng nhấp nháy của các đốm sáng
+      treeMaterial.opacity =
+        0.82 + Math.sin(elapsed * 2.5) * 0.1;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    /* RESPONSIVE */
+    function resizeScene() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+
+      if (window.innerWidth < 600) {
+        camera.position.set(0, 1.7, 16);
+        camera.fov = 52;
+      } else {
+        camera.position.set(0, 1.2, 13);
+        camera.fov = 48;
+      }
+
+      camera.updateProjectionMatrix();
+
+      renderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+      );
+
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, 2)
+      );
+    }
+
+    window.addEventListener("resize", resizeScene);
+    resizeScene();
+
+    /* MỞ CÂY THÔNG KHI THIỆP ĐƯỢC MỞ */
+    window.startChristmasScene = function () {
+      if (animationStarted) return;
+
+      animationStarted = true;
+
+      sceneContainer.classList.add("visible");
+
+      setTimeout(() => {
+        document.getElementById("message")
+          .classList.add("visible");
+      }, 700);
+    };
+  </script>
+
+  <!-- ĐIỀU KHIỂN MỞ THIỆP -->
+  <script>
+    const envelope = document.getElementById("envelope");
+    const letterScreen = document.getElementById("letter-screen");
+    const replayButton = document.getElementById("replay-button");
+
+    let letterOpened = false;
+
+    envelope.addEventListener("click", function () {
+      if (letterOpened) return;
+
+      letterOpened = true;
+
+      // Mở nắp thư và đẩy tấm thiệp lên
+      envelope.classList.add("opened");
+
+      // Đây là thao tác chạm trực tiếp của người dùng,
+      // trình duyệt có thể cho phép phát nhạc.
+      userHasOpenedLetter = true;
+      startMusic();
+
+      // Chuyển cảnh sau 1,5 giây
+      setTimeout(() => {
+        letterScreen.classList.add("fade-out");
+
+        if (window.startChristmasScene) {
+          window.startChristmasScene();
+        }
+
+        replayButton.classList.add("visible");
+      }, 1500);
+    });
+
+    // Xem lại từ đầu
+    replayButton.addEventListener("click", function () {
+      window.location.reload();
+    });
+  </script>
 
 </body>
 </html>
